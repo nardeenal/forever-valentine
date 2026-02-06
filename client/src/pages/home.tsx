@@ -4,94 +4,104 @@ import { Heart, Radio, ChevronDown, Globe, Feather, Music, Play, Pause, SkipForw
 
 const loveLetters = [
   {
-    country: "Saudi Arabia",
-    city: "Medina",
-    year: "1948",
-    author: "Nour to her beloved",
-    excerpt: "The call to prayer echoes across Al-Madinah at dusk, and in every note I hear your name. The date palms sway as if whispering secrets only we understand. I pressed a jasmine petal into this letter \u2014 smell it, and you will find me there.",
-    language: "Arabic",
-    original: "\u0623\u0646\u062a \u0646\u0648\u0631 \u062d\u064a\u0627\u062a\u064a",
-  },
-  {
     country: "Turkey",
     city: "Istanbul",
-    year: "1953",
-    author: "Mehmet to his moonlight",
-    excerpt: "The Bosphorus carried your scent tonight \u2014 somewhere between the spice bazaar and the sea. I stood on the Galata Bridge and whispered your name to both continents, so that Europe and Asia would both know you are mine.",
+    year: "1945",
+    author: "Naz\u0131m Hikmet",
+    excerpt: "The most beautiful sea hasn\u2019t been crossed yet. The most beautiful child hasn\u2019t grown up yet. Our most beautiful days we haven\u2019t seen yet. And the most beautiful words I wanted to tell you \u2014 I haven\u2019t said yet.",
+    source: "\u201cThe Most Beautiful Sea\u201d (G\u00fczel Deniz)",
     language: "Turkish",
-    original: "Sen benim her\u015feyimsin",
+    original: "S\u00f6ylemek istedi\u011fim en g\u00fczel s\u00f6z\u00fc hen\u00fcz s\u00f6ylemedim sana",
   },
   {
     country: "Palestine",
-    city: "Jerusalem",
-    year: "1946",
-    author: "Mariam to her heart",
-    excerpt: "The olive trees on the hillside have stood for centuries, and still they bend toward the sun the way I bend toward you. In the old city walls, I carved our initials where only the stones will remember \u2014 but the stones remember forever.",
+    city: "Haifa",
+    year: "1986",
+    author: "Mahmoud Darwish",
+    excerpt: "We have on this earth what makes life worth living: April\u2019s hesitation, the aroma of bread at dawn, a woman\u2019s point of view about men, the works of Aeschylus, and the beginning of love.",
+    source: "\u201cOn This Earth\u201d (\u0639\u0644\u0649 \u0647\u0630\u0647 \u0627\u0644\u0623\u0631\u0636), 1986",
     language: "Arabic",
-    original: "\u062d\u0628\u064a\u0628\u064a \u0625\u0644\u0649 \u0627\u0644\u0623\u0628\u062f",
+    original: "\u0639\u0644\u0649 \u0647\u0630\u0647 \u0627\u0644\u0623\u0631\u0636 \u0645\u0627 \u064a\u0633\u062a\u062d\u0642 \u0627\u0644\u062d\u064a\u0627\u0629",
+  },
+  {
+    country: "Syria",
+    city: "Damascus",
+    year: "1970",
+    author: "Nizar Qabbani",
+    excerpt: "Light is more important than the lantern, the poem more important than the notebook, and the kiss more important than the lips.",
+    source: "\u201cLight and the Lantern\u201d, Arabian Love Poems",
+    language: "Arabic",
+    original: "\u0627\u0644\u0636\u0648\u0621 \u0623\u0647\u0645 \u0645\u0646 \u0627\u0644\u0645\u0635\u0628\u0627\u062d",
+  },
+  {
+    country: "France",
+    city: "Nice",
+    year: "1796",
+    author: "Napol\u00e9on Bonaparte to Jos\u00e9phine",
+    excerpt: "I have not spent a day without loving you; I have not spent a night without clasping you in my arms. Ever since I left you, I have been sad. My life is a perpetual nightmare. I am only happy when by your side.",
+    source: "Letter from Nice, March 1796",
+    language: "French",
+    original: "Je n\u2019ai pas pass\u00e9 un jour sans t\u2019aimer",
+  },
+  {
+    country: "Austria",
+    city: "Teplitz",
+    year: "1812",
+    author: "Ludwig van Beethoven",
+    excerpt: "My angel, my all, my very self. I can only live, either altogether with you or not at all. Even when I am in bed my thoughts rush to you. Ever thine. Ever mine. Ever ours.",
+    source: "Letter to his \u201cImmortal Beloved,\u201d July 1812",
+    language: "German",
+    original: "Ewig dein. Ewig mein. Ewig uns.",
+  },
+  {
+    country: "Mexico",
+    city: "Coyoac\u00e1n",
+    year: "1940",
+    author: "Frida Kahlo to Diego Rivera",
+    excerpt: "Diego my love \u2014 remember that once you finish the fresco we will be together forever once and for all, without arguments or anything, only to love one another. Behave yourself and do everything that Emmy Lou tells you. I adore you more than ever. Your girl, Frida.",
+    source: "Letter, 1940 \u2014 Smithsonian Archives",
+    language: "Spanish",
+    original: "Te adoro m\u00e1s que nunca. Tu ni\u00f1a, Frida.",
+  },
+  {
+    country: "England",
+    city: "Hampstead",
+    year: "1819",
+    author: "John Keats to Fanny Brawne",
+    excerpt: "I cannot exist without you. I am forgetful of everything but seeing you again \u2014 my Life seems to stop there \u2014 I see no further. You have absorb\u2019d me. I have been astonished that men could die Martyrs for religion \u2014 I shudder no more. Love is my religion \u2014 I could die for that.",
+    source: "Letters, October 1819",
+    language: "English",
+    original: "Love is my religion \u2014 I could die for that.",
+  },
+  {
+    country: "England",
+    city: "London",
+    year: "1845",
+    author: "Elizabeth Barrett to Robert Browning",
+    excerpt: "How do I love thee? Let me count the ways. I love thee to the depth and breadth and height my soul can reach, when feeling out of sight for the ends of being and ideal grace. I love thee with the breath, smiles, tears, of all my life.",
+    source: "Sonnets from the Portuguese, XLIII",
+    language: "English",
+    original: "How do I love thee? Let me count the ways.",
+  },
+  {
+    country: "Persia",
+    city: "Konya",
+    year: "1260",
+    author: "Jalal ad-Din Rumi",
+    excerpt: "The minute I heard my first love story, I started looking for you, not knowing how blind that was. Lovers don\u2019t finally meet somewhere. They\u2019re in each other all along.",
+    source: "Masnavi-ye-Ma\u2019navi, Book III",
+    language: "Persian",
+    original: "\u0639\u0627\u0634\u0642\u0627\u0646 \u062f\u0631 \u0622\u062e\u0631 \u062c\u0627\u06cc\u06CC \u0628\u0647 \u0647\u0645 \u0646\u0645\u06CC\u200C\u0631\u0633\u0646\u062f",
   },
   {
     country: "France",
     city: "Paris",
-    year: "1924",
-    author: "Marguerite to Henri",
-    excerpt: "Mon cher, the rain on Rue de Rivoli reminds me of the tears I shed the day you left. Every cobblestone holds the echo of your footsteps, and I wait, as Paris waits for spring.",
-    language: "French",
-    original: "Mon amour est infini",
-  },
-  {
-    country: "Japan",
-    city: "Kyoto",
-    year: "1952",
-    author: "Yuki to Haruki",
-    excerpt: "The cherry blossoms fell like confetti the morning you held my hand by the temple. I pressed one between the pages of your favorite book. It still carries the scent of that April.",
-    language: "Japanese",
-    original: "Anata wa watashi no subete",
-  },
-  {
-    country: "Brazil",
-    city: "Rio de Janeiro",
-    year: "1967",
-    author: "Isabella to Rafael",
-    excerpt: "The samba drums beat in the rhythm of my heart when I think of you. Under the Cristo, I whispered your name and the wind carried it across the bay like a prayer.",
-    language: "Portuguese",
-    original: "Meu cora\u00e7\u00e3o \u00e9 seu",
-  },
-  {
-    country: "India",
-    city: "Jaipur",
-    year: "1945",
-    author: "Priya to Arjun",
-    excerpt: "The jasmine garlands in the market still smell like the evening you placed one around my neck. Every sunset over the Pink City paints the sky in the color of your promise.",
-    language: "Hindi",
-    original: "Tum meri zindagi ho",
-  },
-  {
-    country: "Italy",
-    city: "Florence",
-    year: "1938",
-    author: "Giulia to Marco",
-    excerpt: "From the Ponte Vecchio, I watched the Arno carry my letter downstream. It held three words in every language I know, and all of them meant you. Ti amer\u00f2 per sempre.",
-    language: "Italian",
-    original: "Sei la mia anima",
-  },
-  {
-    country: "Argentina",
-    city: "Buenos Aires",
-    year: "1959",
-    author: "Valentina to Santiago",
-    excerpt: "The tango we danced at La Boca was not just a dance \u2014 it was a conversation between two souls who had been searching for each other across lifetimes. Your hands knew mine already.",
-    language: "Spanish",
-    original: "Eres mi todo",
-  },
-  {
-    country: "Greece",
-    city: "Santorini",
-    year: "1933",
-    author: "Elena to Dimitri",
-    excerpt: "The Aegean is the exact shade of blue that fills me when I hear your voice. I sit on the white steps of Oia, watching the sun disappear into the sea, thinking only of your return.",
-    language: "Greek",
-    original: "S'agap\u00f3 gia p\u00e1nta",
+    year: "1132",
+    author: "H\u00e9lo\u00efse to Ab\u00e9lard",
+    excerpt: "If Augustus, Emperor of the whole world, thought fit to honor me with marriage, it would be dearer and more honorable to me to be called not his Empress but your whore. For it is not by being richer or more powerful that a man becomes better \u2014 it is by love alone.",
+    source: "Letters of Ab\u00e9lard and H\u00e9lo\u00efse, c. 1132",
+    language: "Latin",
+    original: "Non concupiscentiam tuam sed te solam quaerebam.",
   },
 ];
 
@@ -133,13 +143,13 @@ const vintageVideos = [
 ];
 
 const editorialPhrases = [
-  "You are every tune, N.",
-  "Every love poem was a rehearsal for your name.",
-  "The world loved in a thousand tongues, and all of them were saying you.",
-  "M found N, and the universe finally made sense.",
-  "You are the postscript in every love letter ever written.",
-  "Before I met you, love was just a word. Now it is an address.",
-  "From Turkey to Medina, the heart always knew the way.",
+  "\u201cEver thine. Ever mine. Ever ours.\u201d \u2014 Beethoven",
+  "\u201cLove is my religion \u2014 I could die for that.\u201d \u2014 John Keats",
+  "\u201cLovers don\u2019t finally meet somewhere. They\u2019re in each other all along.\u201d \u2014 Rumi",
+  "\u201cThe most beautiful words I wanted to tell you \u2014 I haven\u2019t said yet.\u201d \u2014 Naz\u0131m Hikmet",
+  "\u201cThe kiss is more important than the lips.\u201d \u2014 Nizar Qabbani",
+  "\u201cHow do I love thee? Let me count the ways.\u201d \u2014 Elizabeth Barrett Browning",
+  "\u201cWe have on this earth what makes life worth living.\u201d \u2014 Mahmoud Darwish",
 ];
 
 function Monogram() {
@@ -172,7 +182,7 @@ function LetterCard({ letter, index }: { letter: typeof loveLetters[0]; index: n
       data-testid={`letter-card-${index}`}
     >
       <div className={`border p-6 sm:p-8 md:p-10 relative overflow-visible ${
-        letter.country === "Saudi Arabia" || letter.country === "Turkey" || letter.country === "Palestine"
+        letter.country === "Turkey" || letter.country === "Palestine" || letter.country === "Syria"
           ? "border-red-600/25 bg-red-950/5"
           : "border-white/10"
       }`}>
@@ -187,7 +197,7 @@ function LetterCard({ letter, index }: { letter: typeof loveLetters[0]; index: n
           <span className="font-mono text-[10px] tracking-[0.2em] text-white/30">
             {letter.city}, {letter.year}
           </span>
-          {(letter.country === "Saudi Arabia" || letter.country === "Turkey" || letter.country === "Palestine") && (
+          {(letter.country === "Turkey" || letter.country === "Palestine" || letter.country === "Syria") && (
             <span className="font-mono text-[8px] tracking-[0.2em] text-red-400/40 ml-auto">
               M &hearts; N
             </span>
@@ -199,9 +209,14 @@ function LetterCard({ letter, index }: { letter: typeof loveLetters[0]; index: n
         </p>
 
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/40">
-            {letter.author}
-          </span>
+          <div className="flex flex-col gap-1">
+            <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/40">
+              {letter.author}
+            </span>
+            <span className="font-mono text-[9px] tracking-[0.1em] text-white/20">
+              {letter.source}
+            </span>
+          </div>
           <span className="font-serif text-sm italic text-red-400/60">
             {letter.original}
           </span>
@@ -620,7 +635,7 @@ export default function Home() {
             and it always sounds like <span className="text-red-400">you</span>.&rdquo;
           </p>
           <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/15 mt-8">
-            From the shores of the Mediterranean to the minarets of Medina
+            From the minarets of Istanbul to the gardens of Al-Madinah
           </p>
         </div>
       </section>
@@ -641,7 +656,7 @@ export default function Home() {
                 <span className="italic text-red-400/80">from the Heart</span>
               </h2>
               <p className="font-mono text-[10px] tracking-wide text-white/25 max-w-xs leading-relaxed pb-2">
-                Love letters discovered across continents and centuries. From ancient olive groves to moonlit minarets. Each one proof that the heart speaks one universal language.
+                Real love letters and poems from history\u2019s greatest romantics. From Rumi to Beethoven, Darwish to Hikmet. Each one proof that love speaks one universal language.
               </p>
             </div>
             <div className="mt-8 h-px w-full bg-gradient-to-r from-white/10 via-red-600/20 to-transparent" />
