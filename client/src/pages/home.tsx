@@ -132,7 +132,7 @@ const loveLetters = [
 const loveSongs = [
   { title: "La Vie en Rose", artist: "\u00c9dith Piaf", year: "1947", country: "France", youtubeId: "3Ba_WoSZXvw" },
   { title: "Enta Omri", artist: "Umm Kulthum", year: "1964", country: "Egypt", youtubeId: "6YjW05dqec8" },
-  { title: "\u015e\u0131mar\u0131k", artist: "Tarkan", year: "1997", country: "Turkey", youtubeId: "cpp69ghR1IM" },
+  { title: "Firuze", artist: "Sezen Aksu", year: "1982", country: "Turkey", youtubeId: "EO4r_SV6bbA" },
   { title: "B\u00e9same Mucho", artist: "Andrea Bocelli", year: "2006", country: "Mexico", youtubeId: "fTxcrjBGves" },
   { title: "Melody", artist: "Kouji Tamaki", year: "1996", country: "Japan", youtubeId: "DsjLCTZBRC8" },
   { title: "Ne Me Quitte Pas", artist: "Jacques Brel", year: "1959", country: "Belgium", youtubeId: "0k63grkip5I" },
