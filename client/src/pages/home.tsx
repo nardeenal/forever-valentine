@@ -2,6 +2,13 @@ import { useRef, useState, useEffect, useCallback } from "react";
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
 import { Heart, Radio, ChevronDown, Globe, Feather, Music, Play, Pause, SkipForward, SkipBack, ExternalLink, Film, Cloud } from "lucide-react";
 
+import gestureHands from "../assets/images/gesture-hands.jpg";
+import gestureDance from "../assets/images/gesture-dance.jpg";
+import gestureKiss from "../assets/images/gesture-kiss.jpg";
+import gestureLetter from "../assets/images/gesture-letter.jpg";
+import gestureWalk from "../assets/images/gesture-walk.jpg";
+import gestureEmbrace from "../assets/images/gesture-embrace.jpg";
+
 const loveLetters = [
   {
     country: "Turkey",
@@ -124,21 +131,36 @@ const loveSongs = [
   { title: "Quizas Quizas Quizas", artist: "Nat King Cole", year: "1958", country: "Cuba", youtubeId: "DF3FE5JMMSI" },
 ];
 
-const vintageVideos = [
+const romanceGestures = [
   {
-    title: "The Art of Slow Dancing",
-    description: "Couples swaying in a timeless embrace, the world disappearing around them.",
-    youtubeId: "E0gMB3yh4gQ",
+    title: "Holding Hands",
+    description: "The first language of love \u2014 fingers intertwined, a silent promise.",
+    image: gestureHands,
   },
   {
-    title: "Love in Black & White",
-    description: "Stolen glances, tender kisses, and the quiet language of love from a golden era.",
-    youtubeId: "Y3l2gx78J_E",
+    title: "Slow Dancing",
+    description: "Two hearts swaying to a rhythm only they can hear.",
+    image: gestureDance,
   },
   {
-    title: "A Vintage Romance",
-    description: "Hand-holding walks, gift-giving rituals, and the sweetness of courtship.",
-    youtubeId: "1bGOgY1CmiU",
+    title: "The Forehead Kiss",
+    description: "A kiss that says more than words ever could.",
+    image: gestureKiss,
+  },
+  {
+    title: "Love Letters",
+    description: "Words written by hand, sealed with longing and delivered by hope.",
+    image: gestureLetter,
+  },
+  {
+    title: "Walking Together",
+    description: "Every step a small act of choosing each other, again and again.",
+    image: gestureWalk,
+  },
+  {
+    title: "The Embrace",
+    description: "The place where the whole world falls quiet.",
+    image: gestureEmbrace,
   },
 ];
 
@@ -309,55 +331,33 @@ function FloatingText({ text, delay }: { text: string; delay: number }) {
   );
 }
 
-function VideoCard({ video, index }: { video: typeof vintageVideos[0]; index: number }) {
+function GestureCard({ gesture, index }: { gesture: typeof romanceGestures[0]; index: number }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [playing, setPlaying] = useState(false);
 
   return (
     <motion.div
       ref={ref}
       initial={{ opacity: 0, y: 50 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.9, delay: index * 0.2 }}
-      className="relative"
-      data-testid={`video-card-${index}`}
+      transition={{ duration: 0.9, delay: index * 0.15 }}
+      className="relative group"
+      data-testid={`gesture-card-${index}`}
     >
       <div className="border border-white/10 overflow-hidden">
-        <div className="relative aspect-video bg-black">
-          {playing ? (
-            <iframe
-              src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0&modestbranding=1`}
-              className="absolute inset-0 w-full h-full"
-              allow="autoplay; encrypted-media"
-              allowFullScreen
-              title={video.title}
-            />
-          ) : (
-            <div
-              className="absolute inset-0 cursor-pointer group"
-              onClick={() => setPlaying(true)}
-            >
-              <img
-                src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
-                alt={video.title}
-                className="w-full h-full object-cover grayscale opacity-60 group-hover:opacity-80 transition-opacity duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <motion.div
-                  whileHover={{ scale: 1.1 }}
-                  className="w-16 h-16 rounded-full border border-white/30 flex items-center justify-center bg-black/30 backdrop-blur-sm"
-                >
-                  <Play className="w-6 h-6 text-white/80 ml-1" />
-                </motion.div>
-              </div>
-            </div>
-          )}
-        </div>
-        <div className="p-4 sm:p-6">
-          <h3 className="font-serif text-lg sm:text-xl text-white/80 mb-2">{video.title}</h3>
-          <p className="font-mono text-[10px] text-white/30 leading-relaxed">{video.description}</p>
+        <div className="relative aspect-[3/4] bg-black overflow-hidden">
+          <motion.img
+            src={gesture.image}
+            alt={gesture.title}
+            className="w-full h-full object-cover grayscale opacity-50 group-hover:opacity-70 group-hover:grayscale-[50%] transition-all duration-700 ease-out"
+            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
+            <h3 className="font-serif text-lg sm:text-xl text-white/80 mb-2">{gesture.title}</h3>
+            <p className="font-mono text-[10px] text-white/30 leading-relaxed">{gesture.description}</p>
+          </div>
         </div>
       </div>
     </motion.div>
@@ -806,29 +806,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ==================== VINTAGE VIDEO SECTION ==================== */}
+      {/* ==================== GESTURES OF ROMANCE SECTION ==================== */}
       <section className="relative py-20 sm:py-32 px-4" data-testid="section-videos">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <div className="mb-16 sm:mb-20">
             <div className="flex flex-wrap items-center gap-4 mb-6">
               <Film className="w-4 h-4 text-red-500/60" />
               <span className="font-mono text-[10px] tracking-[0.4em] uppercase text-red-500/60">
-                Cinema of the Heart
+                The Language of Touch
               </span>
             </div>
             <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white leading-[0.95] mb-6">
-              Reels of<br />
+              Gestures of<br />
               <span className="italic text-red-400/80">Romance</span>
             </h2>
             <p className="font-mono text-[10px] text-white/25 tracking-wide max-w-md mb-6">
-              Love as it was captured in a gentler time. Slow dances, stolen kisses, hand-holding, and the tender gestures that never go out of style.
+              Love lives in the small things. The held hand, the lingering look, the embrace that says everything words cannot.
             </p>
             <div className="h-px w-full bg-gradient-to-r from-white/10 via-red-600/20 to-transparent" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {vintageVideos.map((video, i) => (
-              <VideoCard key={i} video={video} index={i} />
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+            {romanceGestures.map((gesture, i) => (
+              <GestureCard key={i} gesture={gesture} index={i} />
             ))}
           </div>
 
