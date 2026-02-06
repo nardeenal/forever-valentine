@@ -14,6 +14,26 @@ import gestureEmbrace from "../assets/images/gesture-embrace.jpg";
 
 const loveLetters = [
   {
+    country: "Arabia",
+    city: "Najd",
+    year: "688",
+    author: "Qays ibn al-Mulawwah (Majnun Layla)",
+    excerpt: "I pass by the walls, the walls of Layla, and I kiss this wall and that wall. It is not love of the walls that has enraptured my heart, but of the one who dwells within.",
+    source: "Diwan Majnun Layla, 7th century \u2014 Najd, Arabia",
+    language: "Arabic",
+    original: "\u0623\u0645\u0631\u0651\u064f \u0639\u0644\u0649 \u0627\u0644\u062f\u064a\u0627\u0631 \u062f\u064a\u0627\u0631 \u0644\u064a\u0644\u0649",
+  },
+  {
+    country: "Arabia",
+    city: "Najd",
+    year: "580",
+    author: "Antarah ibn Shaddad to Ablah",
+    excerpt: "After being close to her, I can never content myself. My love for her will remain unchanged, undiminished, nor will I ever stop thinking of her. You have occupied in my heart the place of the honored loved one \u2014 so do not think otherwise than this, that you are my beloved.",
+    source: "Mu\u2019allaqat (The Hanging Poems), 6th century",
+    language: "Arabic",
+    original: "\u0648\u0644\u0642\u062f \u0630\u0643\u0631\u062a\u0643 \u0648\u0627\u0644\u0631\u0645\u0627\u062d \u0646\u0648\u0627\u0647\u0644 \u0645\u0646\u0651\u064a",
+  },
+  {
     country: "Turkey",
     city: "Istanbul",
     year: "1945",
