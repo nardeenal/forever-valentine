@@ -33,7 +33,7 @@ An immersive, editorial-style Valentine's love website created by N for M. Black
 ## Personalization
 - **N is the author** (website creator), **M is the receiver**
 - Initials **N & M** woven throughout
-- **N's name means "cloud"** — cloud imagery used as self-reference by N (author), woven subtly throughout
+- **M's name means "cloud"** — cloud imagery used as a loving reference to M (receiver), woven subtly throughout
 - Cultural references kept subtle — no explicit city-to-city labels or special highlighting
 - Turkish and Arabic love songs in the radio
 - "Enta Omri" plays when M clicks "Yes" on the final question

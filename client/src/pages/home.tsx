@@ -175,7 +175,7 @@ const editorialPhrases = [
   "\u201cThe kiss is more important than the lips.\u201d \u2014 Nizar Qabbani",
   "\u201cHow do I love thee? Let me count the ways.\u201d \u2014 Elizabeth Barrett Browning",
   "\u201cWe have on this earth what makes life worth living.\u201d \u2014 Mahmoud Darwish",
-  "\u201cI am the cloud that drifted across the world to find your sky.\u201d \u2014 N, to M",
+  "\u201cYou are the cloud I\u2019ve been searching for across every sky.\u201d \u2014 N, to M",
 ];
 
 function Monogram() {
@@ -831,7 +831,7 @@ export default function Home() {
             className="font-mono text-[9px] tracking-[0.25em] text-white/15 mt-4 flex items-center gap-2 justify-center"
           >
             <Cloud className="w-3 h-3 text-white/10" />
-            From the one whose name means cloud
+            For the one whose name means cloud
           </motion.p>
 
           <motion.div
@@ -885,7 +885,7 @@ export default function Home() {
             and it always sounds like <span className="text-red-400">you</span>.&rdquo;
           </p>
           <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/15 mt-8">
-            I drifted like a cloud until I found you
+            You drifted like a cloud into my sky
           </p>
         </div>
       </section>
@@ -1168,9 +1168,9 @@ export default function Home() {
                 One love that crossed the world to find its home.
               </p>
               <p className="font-serif text-base sm:text-lg text-white/30 italic mt-2">
-                My name means <span className="text-red-400/60">cloud</span> &mdash;
+                Her name means <span className="text-red-400/60">cloud</span> &mdash;
                 <br className="sm:hidden" />
-                and I drifted until I found your sky.
+                and she drifted into my sky and never left.
               </p>
               <p className="font-mono text-[9px] text-white/15 tracking-[0.3em] uppercase mt-8 flex items-center gap-2 justify-center flex-wrap">
                 <Cloud className="w-3 h-3 text-white/10" />
@@ -1329,7 +1329,7 @@ export default function Home() {
                 </motion.div>
 
                 <p className="font-serif text-sm text-white/20 italic max-w-sm mx-auto mt-4">
-                  I was a cloud drifting through the world &mdash; until I found my sky in you.
+                  You are the cloud that finally rained love into my life.
                 </p>
 
                 <div className="mt-6">
@@ -1359,7 +1359,7 @@ export default function Home() {
             <div className="h-px w-12 bg-red-600/20" />
           </div>
           <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/15 flex items-center gap-2 justify-center flex-wrap">
-            Written with love, from a cloud that found its sky in you
+            Written with love, for the cloud that fills my sky
             <Cloud className="w-3 h-3 text-white/10" />
           </p>
         </div>
