@@ -175,7 +175,7 @@ const editorialPhrases = [
   "\u201cThe kiss is more important than the lips.\u201d \u2014 Nizar Qabbani",
   "\u201cHow do I love thee? Let me count the ways.\u201d \u2014 Elizabeth Barrett Browning",
   "\u201cWe have on this earth what makes life worth living.\u201d \u2014 Mahmoud Darwish",
-  "\u201cShe was a cloud \u2014 and he, the sky that would never let her go.\u201d \u2014 M, to N",
+  "\u201cI am the cloud that drifted across the world to find your sky.\u201d \u2014 N, to M",
 ];
 
 function Monogram() {
@@ -186,9 +186,9 @@ function Monogram() {
       transition={{ duration: 1.5, delay: 0.8 }}
       className="inline-flex items-center gap-2"
     >
-      <span className="font-serif text-2xl sm:text-3xl text-white/80 italic">M</span>
-      <span className="text-red-500/60 font-serif text-lg">&</span>
       <span className="font-serif text-2xl sm:text-3xl text-white/80 italic">N</span>
+      <span className="text-red-500/60 font-serif text-lg">&</span>
+      <span className="font-serif text-2xl sm:text-3xl text-white/80 italic">M</span>
     </motion.div>
   );
 }
@@ -207,11 +207,7 @@ function LetterCard({ letter, index }: { letter: typeof loveLetters[0]; index: n
       className="relative group"
       data-testid={`letter-card-${index}`}
     >
-      <div className={`border p-6 sm:p-8 md:p-10 relative overflow-visible ${
-        letter.country === "Turkey" || letter.country === "Palestine" || letter.country === "Syria"
-          ? "border-red-600/25 bg-red-950/5"
-          : "border-white/10"
-      }`}>
+      <div className="border border-white/10 p-6 sm:p-8 md:p-10 relative overflow-visible">
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-red-600/40 to-transparent" />
         <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-red-600/20 to-transparent" />
 
@@ -223,11 +219,6 @@ function LetterCard({ letter, index }: { letter: typeof loveLetters[0]; index: n
           <span className="font-mono text-[10px] tracking-[0.2em] text-white/30">
             {letter.city}, {letter.year}
           </span>
-          {(letter.country === "Turkey" || letter.country === "Palestine" || letter.country === "Syria") && (
-            <span className="font-mono text-[8px] tracking-[0.2em] text-red-400/40 ml-auto">
-              M &hearts; N
-            </span>
-          )}
         </div>
 
         <p className="font-serif text-base sm:text-lg md:text-xl leading-relaxed text-white/80 mb-6 italic">
@@ -644,7 +635,7 @@ export default function Home() {
   const floatingWords = [
     "amour", "love", "amore", "liebe", "amor", "a\u015fk",
     "\u062d\u0628", "cinta", "ishq", "eros", "sarang", "pyar",
-    "M & N", "mahal", "k\u00e4rlek", "sevgi",
+    "N & M", "mahal", "k\u00e4rlek", "sevgi",
   ];
 
   return (
@@ -840,7 +831,7 @@ export default function Home() {
             className="font-mono text-[9px] tracking-[0.25em] text-white/15 mt-4 flex items-center gap-2 justify-center"
           >
             <Cloud className="w-3 h-3 text-white/10" />
-            For the girl whose name means cloud
+            From the one whose name means cloud
           </motion.p>
 
           <motion.div
@@ -860,7 +851,7 @@ export default function Home() {
 
         <div className="absolute top-6 left-6 sm:top-10 sm:left-10">
           <div className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/15">
-            Est. The Day M Met N
+            Est. The Day N Met M
           </div>
         </div>
         <div className="absolute top-6 right-6 sm:top-10 sm:right-10">
@@ -875,7 +866,7 @@ export default function Home() {
         </div>
         <div className="absolute bottom-10 right-6 sm:right-10">
           <div className="font-mono text-[9px] tracking-[0.2em] text-red-500/10">
-            M &hearts; N
+            N &hearts; M
           </div>
         </div>
       </motion.section>
@@ -894,7 +885,7 @@ export default function Home() {
             and it always sounds like <span className="text-red-400">you</span>.&rdquo;
           </p>
           <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/15 mt-8">
-            She drifts like a cloud across every border
+            I drifted like a cloud until I found you
           </p>
         </div>
       </section>
@@ -1058,7 +1049,7 @@ export default function Home() {
                 because all the tunes resemble you.&rdquo;
               </p>
               <p className="font-mono text-[9px] text-red-500/20 tracking-[0.3em] uppercase mt-4 mb-8">
-                &mdash; M, to N, always
+                &mdash; N, to M, always
               </p>
               <div className="flex items-center gap-3 justify-center">
                 <div className="h-px w-8 bg-red-600/30" />
@@ -1104,7 +1095,7 @@ export default function Home() {
             className="text-center mt-12 pt-8 border-t border-white/5"
           >
             <p className="font-serif text-lg sm:text-xl text-white/30 italic">
-              Some gestures are timeless &mdash; like the way M reaches for N&rsquo;s hand.
+              Some gestures are timeless &mdash; like the way N reaches for M&rsquo;s hand.
             </p>
           </motion.div>
         </div>
@@ -1168,37 +1159,22 @@ export default function Home() {
             transition={{ duration: 1.5 }}
           >
             <div className="font-serif text-7xl sm:text-8xl md:text-9xl text-white/5 leading-none mb-8 select-none">
-              M&amp;N
+              N&amp;M
             </div>
             <div className="space-y-4">
               <p className="font-serif text-xl sm:text-2xl md:text-3xl text-white/60 italic leading-relaxed">
-                Two letters. Two cities. Two hearts
+                Two letters. Two hearts.
                 <br />
-                that crossed continents to find each other.
+                One love that crossed the world to find its home.
               </p>
               <p className="font-serif text-base sm:text-lg text-white/30 italic mt-2">
-                Her name means <span className="text-red-400/60">cloud</span> &mdash;
+                My name means <span className="text-red-400/60">cloud</span> &mdash;
                 <br className="sm:hidden" />
-                and like a cloud, she carries rain and light wherever she goes.
+                and I drifted until I found your sky.
               </p>
-              <div className="flex items-center gap-6 justify-center mt-8">
-                <div className="text-center">
-                  <div className="font-mono text-[9px] tracking-[0.3em] uppercase text-red-500/40 mb-1">From</div>
-                  <div className="font-serif text-lg sm:text-xl text-white/40 italic">Istanbul</div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="h-px w-8 bg-red-600/20" />
-                  <Heart className="w-3 h-3 text-red-500/30 fill-red-500/30" />
-                  <div className="h-px w-8 bg-red-600/20" />
-                </div>
-                <div className="text-center">
-                  <div className="font-mono text-[9px] tracking-[0.3em] uppercase text-red-500/40 mb-1">To</div>
-                  <div className="font-serif text-lg sm:text-xl text-white/40 italic">Al-Madinah</div>
-                </div>
-              </div>
               <p className="font-mono text-[9px] text-white/15 tracking-[0.3em] uppercase mt-8 flex items-center gap-2 justify-center flex-wrap">
                 <Cloud className="w-3 h-3 text-white/10" />
-                Where Turkey meets Arabia, a cloud settled into his sky forever
+                A cloud that finally found where it belongs
               </p>
             </div>
           </motion.div>
@@ -1220,11 +1196,11 @@ export default function Home() {
                   "Seni seviyorum", "\u0623\u062d\u0628\u0643", "Eu te amo",
                   "\u611b\u3057\u3066\u308B", "\u6211\u7231\u4f60", "Saranghae",
                   "S'agap\u00f3", "Kocham ci\u0119",
-                  "Nakupenda", "Mahal kita", "M & N",
+                  "Nakupenda", "Mahal kita", "N & M",
                 ].map((phrase, i) => (
                   <span key={`${setIndex}-${i}`} className="flex items-center gap-8">
                     <span className={`font-serif text-lg sm:text-xl italic ${
-                      phrase === "M & N" ? "text-red-500/30" : "text-white/15"
+                      phrase === "N & M" ? "text-red-500/30" : "text-white/15"
                     }`}>{phrase}</span>
                     <Heart className="w-2.5 h-2.5 text-red-600/20 fill-red-600/20 flex-shrink-0" />
                   </span>
@@ -1353,7 +1329,7 @@ export default function Home() {
                 </motion.div>
 
                 <p className="font-serif text-sm text-white/20 italic max-w-sm mx-auto mt-4">
-                  You are the cloud that finally rained love into my life.
+                  I was a cloud drifting through the world &mdash; until I found my sky in you.
                 </p>
 
                 <div className="mt-6">
@@ -1375,7 +1351,7 @@ export default function Home() {
             Forever & Always
           </div>
           <div className="font-serif text-lg italic text-red-500/15 mb-8">
-            M & N
+            N & M
           </div>
           <div className="flex items-center gap-3 justify-center mb-8">
             <div className="h-px w-12 bg-red-600/20" />
@@ -1383,7 +1359,7 @@ export default function Home() {
             <div className="h-px w-12 bg-red-600/20" />
           </div>
           <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/15 flex items-center gap-2 justify-center flex-wrap">
-            Written with love, for the cloud that fills his sky
+            Written with love, from a cloud that found its sky in you
             <Cloud className="w-3 h-3 text-white/10" />
           </p>
         </div>
@@ -1393,7 +1369,7 @@ export default function Home() {
       <div className="fixed left-4 top-1/2 -translate-y-1/2 z-20 hidden lg:flex flex-col items-center gap-2">
         <div className="w-px h-16 bg-white/10" />
         <span className="font-mono text-[8px] tracking-[0.3em] text-white/15 rotate-[-90deg] whitespace-nowrap">
-          M &hearts; N
+          N &hearts; M
         </span>
         <div className="w-px h-16 bg-white/10" />
       </div>
