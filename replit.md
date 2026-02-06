@@ -19,7 +19,7 @@ An immersive, editorial-style Valentine's love website created by N for M. Black
 3. **Love Letters** - 10 authentic historical love letters + user-submitted letters from database + "Write a Letter" form
 4. **Animated Quote Carousel** - Cycling poetic phrases referencing N & M
 5. **Radio Valentine** - 16 clickable love songs from 12 countries, with sticky player bar
-6. **Gestures of Romance** - 6 stock images of romantic gestures with hover effects
+6. **Love as Art** - 7 iconic artistic love stories: Abramovi\u0107 & Ulay, Patti Smith & Mapplethorpe, Frida & Diego, Alex Turner & Alexa Chung, Yoko & Lennon, Sophie Calle, Tracey Emin
 7. **Love in Every Lifetime** - 7 stories of eternal lovers: Plato's soulmates, Isis & Osiris, Qays & Layla, Orpheus & Eurydice, Cowherd & Weaver Girl, Stevenson's twin study, Elizabeth & Pedro
 8. **Every Day Is Love** - Statistics section (365 days, 8760 hours, infinity reasons)
 9. **N & M Section** - Personal section with subtle cloud meaning reveal

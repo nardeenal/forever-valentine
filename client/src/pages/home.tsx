@@ -1,16 +1,10 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
-import { Heart, Radio, ChevronDown, Globe, Feather, Music, Play, Pause, SkipForward, SkipBack, ExternalLink, Film, Cloud, Send, PenLine, Infinity, Sparkles } from "lucide-react";
+import { Heart, Radio, ChevronDown, Globe, Feather, Music, Play, Pause, SkipForward, SkipBack, ExternalLink, Cloud, Send, PenLine, Infinity as InfinityIcon, Sparkles } from "lucide-react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import type { LoveLetter as SubmittedLetter } from "@shared/schema";
 
-import gestureHands from "../assets/images/gesture-hands.jpg";
-import gestureDance from "../assets/images/gesture-dance.jpg";
-import gestureKiss from "../assets/images/gesture-kiss.jpg";
-import gestureLetter from "../assets/images/gesture-letter.jpg";
-import gestureWalk from "../assets/images/gesture-walk.jpg";
-import gestureEmbrace from "../assets/images/gesture-embrace.jpg";
 
 const loveLetters = [
   {
@@ -154,36 +148,69 @@ const loveSongs = [
   { title: "Quizas Quizas Quizas", artist: "Nat King Cole", year: "1958", country: "Cuba", youtubeId: "DF3FE5JMMSI" },
 ];
 
-const romanceGestures = [
+const loveAsArt = [
   {
-    title: "Holding Hands",
-    description: "The first language of love \u2014 fingers intertwined, a silent promise.",
-    image: gestureHands,
+    artists: "Marina Abramovi\u0107 & Ulay",
+    work: "The Artist Is Present",
+    year: "2010",
+    medium: "Performance Art",
+    story: "They were lovers and artistic partners for 12 years. When it ended, they walked the Great Wall of China from opposite ends \u2014 2,500 km each \u2014 to meet in the middle and say goodbye. Twenty-two years later, Ulay appeared unannounced at her MoMA performance. She had sat in silence with 1,000 strangers. When she opened her eyes and saw him, she broke her own rules \u2014 reached across the table and held his hands. Neither spoke. The audience wept.",
+    quote: "\u201cI never break my rules. I broke my rules.\u201d",
+    tag: "736 hours of silence, broken by one face",
   },
   {
-    title: "Slow Dancing",
-    description: "Two hearts swaying to a rhythm only they can hear.",
-    image: gestureDance,
+    artists: "Patti Smith & Robert Mapplethorpe",
+    work: "Just Kids / Horses",
+    year: "1967\u20131989",
+    medium: "Photography, Music, Memoir",
+    story: "They met in Brooklyn when she was twenty. They shared pencils, slept on the same mattress, stole food together, and made art on the floor. He shot the Horses album cover \u2014 her in a white shirt, androgynous and defiant \u2014 that launched both their careers. When he was dying, he made her promise to write their story. She kept that promise twenty years later with Just Kids.",
+    quote: "\u201cWe would make art together, with or without the rest of the world.\u201d",
+    tag: "A promise kept across two decades",
   },
   {
-    title: "The Forehead Kiss",
-    description: "A kiss that says more than words ever could.",
-    image: gestureKiss,
+    artists: "Frida Kahlo & Diego Rivera",
+    work: "Diego and I",
+    year: "1929\u20131954",
+    medium: "Painting",
+    story: "She first saw him painting a mural when she was fifteen. They married, divorced, remarried. She painted his face on her forehead \u2014 not beside her, inside her. In her diary she wrote: \u201cDiego = my husband, my friend, my mother, my father, my son, me, the universe.\u201d Her last public act was attending a political rally in a wheelchair he pushed. She died ten days later.",
+    quote: "\u201cTwo great accidents in my life: the crash, and Diego Rivera.\u201d",
+    tag: "Love as self-portrait",
   },
   {
-    title: "Love Letters",
-    description: "Words written by hand, sealed with longing and delivered by hope.",
-    image: gestureLetter,
+    artists: "Alex Turner & Alexa Chung",
+    work: "The Lost Valentine",
+    year: "2008",
+    medium: "Handwritten Letter",
+    story: "The Arctic Monkeys frontman wrote her a Valentine\u2019s card she accidentally left in a bar. Someone found it and sold it to a tabloid. The whole world read his private words: \u201cMy mouth hasn\u2019t shut up about you since you kissed it. The idea that you may kiss it again is stuck in my brain, which hasn\u2019t stopped thinking about you since, well, before any kiss.\u201d When asked if he was upset, he said: \u201cThat\u2019s the truth. I couldn\u2019t give a shit.\u201d",
+    quote: "\u201cMy mouth hasn\u2019t shut up about you since you kissed it.\u201d",
+    tag: "Punk honesty, accidentally published",
   },
   {
-    title: "Walking Together",
-    description: "Every step a small act of choosing each other, again and again.",
-    image: gestureWalk,
+    artists: "Yoko Ono & John Lennon",
+    work: "Bed-Ins for Peace",
+    year: "1969",
+    medium: "Performance Art, Music",
+    story: "They turned their honeymoon into a protest. For two weeks they stayed in bed at the Amsterdam Hilton, inviting the world\u2019s press to photograph them \u2014 not making love, but making a point. They posed nude for an album cover, wrote songs in bed, and spent their marriage proving that love and protest are the same act. He wrote \u201cWoman\u201d for her. She made art the world wasn\u2019t ready for.",
+    quote: "\u201cWar is over, if you want it.\u201d",
+    tag: "Honeymoon as revolution",
   },
   {
-    title: "The Embrace",
-    description: "The place where the whole world falls quiet.",
-    image: gestureEmbrace,
+    artists: "Sophie Calle",
+    work: "Take Care of Yourself",
+    year: "2007",
+    medium: "Conceptual Art",
+    story: "A lover ended their relationship by email. The last line read: \u201cTake care of yourself.\u201d So she did. She gave the letter to 107 women \u2014 a lawyer, a sharpshooter, a crossword maker, a clairvoyant, a Talmudic scholar \u2014 and asked each to interpret it through her profession. One translated it into code. One shot it full of holes. She turned one man\u2019s cowardice into an act of collective female solidarity.",
+    quote: "\u201cHe said take care of yourself. So I asked 107 women to do it for me.\u201d",
+    tag: "Heartbreak as collective art",
+  },
+  {
+    artists: "Tracey Emin",
+    work: "My Bed",
+    year: "1998",
+    medium: "Installation",
+    story: "After a devastating breakup, she spent four days in bed, unable to move. When she finally stood up, she looked at what was left \u2014 empty bottles, stained sheets, a pregnancy test \u2014 and called it art. She exhibited the bed exactly as it was at the Tate. The world argued about whether it was genius or trash. It sold for \u00A32.5 million. She never cleaned it up. She never apologized.",
+    quote: "\u201cEveryone I have ever slept with.\u201d",
+    tag: "Aftermath as masterpiece",
   },
 ];
 
@@ -345,7 +372,7 @@ function FloatingText({ text, delay }: { text: string; delay: number }) {
   );
 }
 
-function GestureCard({ gesture, index }: { gesture: typeof romanceGestures[0]; index: number }) {
+function ArtLoveCard({ item, index }: { item: typeof loveAsArt[0]; index: number }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -354,25 +381,42 @@ function GestureCard({ gesture, index }: { gesture: typeof romanceGestures[0]; i
       ref={ref}
       initial={{ opacity: 0, y: 50 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.9, delay: index * 0.15 }}
+      transition={{ duration: 0.9, delay: 0.1 }}
       className="relative group"
-      data-testid={`gesture-card-${index}`}
+      data-testid={`art-love-${index}`}
     >
-      <div className="border border-white/10 overflow-hidden">
-        <div className="relative aspect-[3/4] bg-black overflow-hidden">
-          <motion.img
-            src={gesture.image}
-            alt={gesture.title}
-            className="w-full h-full object-cover grayscale opacity-50 group-hover:opacity-70 group-hover:grayscale-[50%] transition-all duration-700 ease-out"
-            whileHover={{ scale: 1.05 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
-            <h3 className="font-serif text-lg sm:text-xl text-white/80 mb-2">{gesture.title}</h3>
-            <p className="font-mono text-[10px] text-white/30 leading-relaxed">{gesture.description}</p>
-          </div>
+      <div className="border border-white/10 p-6 sm:p-8 md:p-10 relative overflow-visible">
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-red-600/30 to-transparent" />
+
+        <div className="flex flex-wrap items-center gap-3 mb-5">
+          <span className="font-mono text-[9px] tracking-[0.3em] uppercase text-red-500/70">
+            {item.medium}
+          </span>
+          <span className="w-px h-3 bg-white/15" />
+          <span className="font-mono text-[9px] tracking-[0.2em] text-white/25">
+            {item.year}
+          </span>
+          <span className="font-mono text-[7px] tracking-[0.2em] text-red-400/25 ml-auto hidden sm:block">
+            {item.tag}
+          </span>
         </div>
+
+        <h3 className="font-serif text-xl sm:text-2xl md:text-3xl font-light text-white/90 mb-1">
+          {item.artists}
+        </h3>
+        <p className="font-mono text-[10px] tracking-[0.2em] text-white/20 mb-5 uppercase">
+          {item.work}
+        </p>
+
+        <p className="font-serif text-sm sm:text-base leading-relaxed text-white/50 mb-6">
+          {item.story}
+        </p>
+
+        <p className="font-serif text-sm sm:text-base italic text-red-400/60 leading-relaxed">
+          {item.quote}
+        </p>
+
+        <div className="absolute -top-3 -right-3 w-6 h-6 border border-red-600/15 rotate-45 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
       </div>
     </motion.div>
   );
@@ -1128,29 +1172,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ==================== GESTURES OF ROMANCE SECTION ==================== */}
-      <section className="relative py-20 sm:py-32 px-4" data-testid="section-videos">
-        <div className="max-w-6xl mx-auto">
-          <div className="mb-16 sm:mb-20">
+      {/* ==================== LOVE AS ART SECTION ==================== */}
+      <section className="relative py-24 sm:py-32 px-4" data-testid="section-love-art">
+        <div className="absolute inset-0">
+          <div className="absolute top-1/4 right-1/3 w-[350px] h-[350px] bg-red-900/4 rounded-full blur-[180px]" />
+        </div>
+
+        <div className="relative max-w-5xl mx-auto">
+          <div className="mb-16 sm:mb-24">
             <div className="flex flex-wrap items-center gap-4 mb-6">
-              <Film className="w-4 h-4 text-red-500/60" />
+              <Feather className="w-4 h-4 text-red-500/60" />
               <span className="font-mono text-[10px] tracking-[0.4em] uppercase text-red-500/60">
-                The Language of Touch
+                When Love Becomes the Work
               </span>
             </div>
-            <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white leading-[0.95] mb-6">
-              Gestures of<br />
-              <span className="italic text-red-400/80">Romance</span>
-            </h2>
-            <p className="font-mono text-[10px] text-white/25 tracking-wide max-w-md mb-6">
-              Love lives in the small things. The held hand, the lingering look, the embrace that says everything words cannot.
-            </p>
-            <div className="h-px w-full bg-gradient-to-r from-white/10 via-red-600/20 to-transparent" />
+            <div className="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-8">
+              <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white leading-[0.95]">
+                Love as<br />
+                <span className="italic text-red-400/80">Art</span>
+              </h2>
+              <p className="font-mono text-[10px] tracking-wide text-white/25 max-w-xs leading-relaxed pb-2">
+                The artists who refused to separate love from their work. Who made heartbreak into installations, devotion into performance, and private letters into public truth.
+              </p>
+            </div>
+            <div className="mt-8 h-px w-full bg-gradient-to-r from-white/10 via-red-600/20 to-transparent" />
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
-            {romanceGestures.map((gesture, i) => (
-              <GestureCard key={i} gesture={gesture} index={i} />
+          <div className="space-y-10 sm:space-y-14">
+            {loveAsArt.map((item, i) => (
+              <ArtLoveCard key={i} item={item} index={i} />
             ))}
           </div>
 
@@ -1159,10 +1209,10 @@ export default function Home() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1.5 }}
-            className="text-center mt-12 pt-8 border-t border-white/5"
+            className="text-center mt-16 pt-8 border-t border-white/5"
           >
             <p className="font-serif text-lg sm:text-xl text-white/30 italic">
-              Some gestures are timeless &mdash; like the way N reaches for M&rsquo;s hand.
+              Every love is a work of art &mdash; ours is still being made.
             </p>
           </motion.div>
         </div>
@@ -1178,7 +1228,7 @@ export default function Home() {
         <div className="relative max-w-5xl mx-auto">
           <div className="mb-16 sm:mb-24">
             <div className="flex flex-wrap items-center gap-4 mb-6">
-              <Infinity className="w-4 h-4 text-red-500/60" />
+              <InfinityIcon className="w-4 h-4 text-red-500/60" />
               <span className="font-mono text-[10px] tracking-[0.4em] uppercase text-red-500/60">
                 Across Every Lifetime
               </span>
