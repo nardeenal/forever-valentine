@@ -1,8 +1,35 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useCallback } from "react";
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
-import { Heart, Radio, ChevronDown, Globe, Feather, Music } from "lucide-react";
+import { Heart, Radio, ChevronDown, Globe, Feather, Music, Play, Pause, SkipForward, SkipBack, ExternalLink, Film } from "lucide-react";
 
 const loveLetters = [
+  {
+    country: "Saudi Arabia",
+    city: "Medina",
+    year: "1948",
+    author: "Nour to her beloved",
+    excerpt: "The call to prayer echoes across Al-Madinah at dusk, and in every note I hear your name. The date palms sway as if whispering secrets only we understand. I pressed a jasmine petal into this letter \u2014 smell it, and you will find me there.",
+    language: "Arabic",
+    original: "\u0623\u0646\u062a \u0646\u0648\u0631 \u062d\u064a\u0627\u062a\u064a",
+  },
+  {
+    country: "Turkey",
+    city: "Istanbul",
+    year: "1953",
+    author: "Mehmet to his moonlight",
+    excerpt: "The Bosphorus carried your scent tonight \u2014 somewhere between the spice bazaar and the sea. I stood on the Galata Bridge and whispered your name to both continents, so that Europe and Asia would both know you are mine.",
+    language: "Turkish",
+    original: "Sen benim her\u015feyimsin",
+  },
+  {
+    country: "Palestine",
+    city: "Jerusalem",
+    year: "1946",
+    author: "Mariam to her heart",
+    excerpt: "The olive trees on the hillside have stood for centuries, and still they bend toward the sun the way I bend toward you. In the old city walls, I carved our initials where only the stones will remember \u2014 but the stones remember forever.",
+    language: "Arabic",
+    original: "\u062d\u0628\u064a\u0628\u064a \u0625\u0644\u0649 \u0627\u0644\u0623\u0628\u062f",
+  },
   {
     country: "France",
     city: "Paris",
@@ -49,15 +76,6 @@ const loveLetters = [
     original: "Sei la mia anima",
   },
   {
-    country: "Morocco",
-    city: "Marrakech",
-    year: "1971",
-    author: "Amina to Youssef",
-    excerpt: "In the medina, between the spices and the silk, I found the bracelet you described in your letters. I wear it every day. It clinks like a small bell, whispering your name.",
-    language: "Arabic",
-    original: "\u0623\u0646\u062a \u062d\u0628\u064a\u0628\u064a",
-  },
-  {
     country: "Argentina",
     city: "Buenos Aires",
     year: "1959",
@@ -78,28 +96,66 @@ const loveLetters = [
 ];
 
 const loveSongs = [
-  { title: "La Vie en Rose", artist: "Edith Piaf", year: "1947", country: "France" },
-  { title: "At Last", artist: "Etta James", year: "1960", country: "USA" },
-  { title: "Ne Me Quitte Pas", artist: "Jacques Brel", year: "1959", country: "Belgium" },
-  { title: "Bésame Mucho", artist: "Consuelo Velázquez", year: "1940", country: "Mexico" },
-  { title: "Unchained Melody", artist: "The Righteous Brothers", year: "1965", country: "USA" },
-  { title: "Can't Help Falling in Love", artist: "Elvis Presley", year: "1961", country: "USA" },
-  { title: "Something", artist: "The Beatles", year: "1969", country: "England" },
-  { title: "Je T'aime... Moi Non Plus", artist: "Serge Gainsbourg", year: "1969", country: "France" },
-  { title: "Wicked Game", artist: "Chris Isaak", year: "1989", country: "USA" },
-  { title: "No One", artist: "Alicia Keys", year: "2007", country: "USA" },
-  { title: "Make You Feel My Love", artist: "Adele", year: "2008", country: "England" },
-  { title: "All of Me", artist: "John Legend", year: "2013", country: "USA" },
+  { title: "La Vie en Rose", artist: "\u00c9dith Piaf", year: "1947", country: "France", youtubeId: "3Ba_WoSZXvw" },
+  { title: "At Last", artist: "Etta James", year: "1960", country: "USA", youtubeId: "S-cbOl96RFM" },
+  { title: "B\u00e9same Mucho", artist: "Andrea Bocelli", year: "1940", country: "Mexico", youtubeId: "KXDhMIhQXEA" },
+  { title: "Ne Me Quitte Pas", artist: "Jacques Brel", year: "1959", country: "Belgium", youtubeId: "a0Bmq5KzheE" },
+  { title: "Unchained Melody", artist: "The Righteous Brothers", year: "1965", country: "USA", youtubeId: "qiiyq2xrSI0" },
+  { title: "Can\u2019t Help Falling in Love", artist: "Elvis Presley", year: "1961", country: "USA", youtubeId: "vGJTaP6anOU" },
+  { title: "Something", artist: "The Beatles", year: "1969", country: "England", youtubeId: "UelDrZ1aFeY" },
+  { title: "Seni Seviyorum", artist: "Tarkan", year: "2006", country: "Turkey", youtubeId: "HVL7Y-MBa6I" },
+  { title: "Ahwak", artist: "Abdel Halim Hafez", year: "1957", country: "Egypt", youtubeId: "yOjKSPqzqY4" },
+  { title: "Make You Feel My Love", artist: "Adele", year: "2008", country: "England", youtubeId: "0put0_a--Ns" },
+  { title: "All of Me", artist: "John Legend", year: "2013", country: "USA", youtubeId: "450p7goxZqg" },
+  { title: "Wicked Game", artist: "Chris Isaak", year: "1989", country: "USA", youtubeId: "dlJew-Dw87I" },
+  { title: "Je T\u2019aime... Moi Non Plus", artist: "Serge Gainsbourg", year: "1969", country: "France", youtubeId: "k3Fa4lOQfbA" },
+  { title: "No One", artist: "Alicia Keys", year: "2007", country: "USA", youtubeId: "rywUS-ohqeE" },
+  { title: "Enta Omri", artist: "Umm Kulthum", year: "1964", country: "Egypt", youtubeId: "XPGHpBOt5sE" },
+  { title: "Sway", artist: "Dean Martin", year: "1954", country: "USA", youtubeId: "bD0aRoMf9UA" },
+];
+
+const vintageVideos = [
+  {
+    title: "The Art of Slow Dancing",
+    description: "Couples swaying in a timeless embrace, the world disappearing around them.",
+    youtubeId: "E0gMB3yh4gQ",
+  },
+  {
+    title: "Love in Black & White",
+    description: "Stolen glances, tender kisses, and the quiet language of love from a golden era.",
+    youtubeId: "Y3l2gx78J_E",
+  },
+  {
+    title: "A Vintage Romance",
+    description: "Hand-holding walks, gift-giving rituals, and the sweetness of courtship.",
+    youtubeId: "1bGOgY1CmiU",
+  },
 ];
 
 const editorialPhrases = [
-  "You are every tune.",
-  "You are the melody I never knew I was humming.",
+  "You are every tune, N.",
   "Every love poem was a rehearsal for your name.",
   "The world loved in a thousand tongues, and all of them were saying you.",
+  "M found N, and the universe finally made sense.",
   "You are the postscript in every love letter ever written.",
   "Before I met you, love was just a word. Now it is an address.",
+  "From Turkey to Medina, the heart always knew the way.",
 ];
+
+function Monogram() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 1.5, delay: 0.8 }}
+      className="inline-flex items-center gap-2"
+    >
+      <span className="font-serif text-2xl sm:text-3xl text-white/80 italic">M</span>
+      <span className="text-red-500/60 font-serif text-lg">&</span>
+      <span className="font-serif text-2xl sm:text-3xl text-white/80 italic">N</span>
+    </motion.div>
+  );
+}
 
 function LetterCard({ letter, index }: { letter: typeof loveLetters[0]; index: number }) {
   const ref = useRef(null);
@@ -115,7 +171,11 @@ function LetterCard({ letter, index }: { letter: typeof loveLetters[0]; index: n
       className="relative group"
       data-testid={`letter-card-${index}`}
     >
-      <div className="border border-white/10 p-6 sm:p-8 md:p-10 relative overflow-visible">
+      <div className={`border p-6 sm:p-8 md:p-10 relative overflow-visible ${
+        letter.country === "Saudi Arabia" || letter.country === "Turkey" || letter.country === "Palestine"
+          ? "border-red-600/25 bg-red-950/5"
+          : "border-white/10"
+      }`}>
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-red-600/40 to-transparent" />
         <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-red-600/20 to-transparent" />
 
@@ -127,10 +187,15 @@ function LetterCard({ letter, index }: { letter: typeof loveLetters[0]; index: n
           <span className="font-mono text-[10px] tracking-[0.2em] text-white/30">
             {letter.city}, {letter.year}
           </span>
+          {(letter.country === "Saudi Arabia" || letter.country === "Turkey" || letter.country === "Palestine") && (
+            <span className="font-mono text-[8px] tracking-[0.2em] text-red-400/40 ml-auto">
+              M &hearts; N
+            </span>
+          )}
         </div>
 
         <p className="font-serif text-base sm:text-lg md:text-xl leading-relaxed text-white/80 mb-6 italic">
-          "{letter.excerpt}"
+          &ldquo;{letter.excerpt}&rdquo;
         </p>
 
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -148,7 +213,12 @@ function LetterCard({ letter, index }: { letter: typeof loveLetters[0]; index: n
   );
 }
 
-function SongRow({ song, index }: { song: typeof loveSongs[0]; index: number }) {
+function SongRow({ song, index, isPlaying, onPlay }: {
+  song: typeof loveSongs[0];
+  index: number;
+  isPlaying: boolean;
+  onPlay: () => void;
+}) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
 
@@ -158,21 +228,46 @@ function SongRow({ song, index }: { song: typeof loveSongs[0]; index: number }) 
       initial={{ opacity: 0, x: -20 }}
       animate={isInView ? { opacity: 1, x: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.05 }}
-      className="flex items-center gap-4 py-3 border-b border-white/5 group"
+      className={`flex items-center gap-4 py-3 border-b border-white/5 group cursor-pointer transition-colors duration-300 ${
+        isPlaying ? "bg-red-950/20 border-red-600/10" : ""
+      }`}
+      onClick={onPlay}
       data-testid={`song-row-${index}`}
     >
-      <span className="font-mono text-[10px] text-white/20 w-6 text-right">
-        {String(index + 1).padStart(2, "0")}
+      <span className="font-mono text-[10px] text-white/20 w-6 text-right flex-shrink-0">
+        {isPlaying ? (
+          <motion.div
+            animate={{ scale: [1, 1.2, 1] }}
+            transition={{ duration: 1, repeat: Infinity }}
+            className="flex items-center justify-end"
+          >
+            <div className="w-2 h-2 rounded-full bg-red-500" />
+          </motion.div>
+        ) : (
+          String(index + 1).padStart(2, "0")
+        )}
       </span>
+      <div className="flex-shrink-0 w-6 flex items-center justify-center">
+        {isPlaying ? (
+          <Pause className="w-3 h-3 text-red-400" />
+        ) : (
+          <Play className="w-3 h-3 text-white/30 group-hover:text-red-400 transition-colors" />
+        )}
+      </div>
       <div className="flex-1 min-w-0">
-        <span className="font-serif text-sm sm:text-base text-white/80 group-hover:text-red-400 transition-colors duration-300">
+        <span className={`font-serif text-sm sm:text-base transition-colors duration-300 ${
+          isPlaying ? "text-red-400" : "text-white/80 group-hover:text-red-400"
+        }`}>
           {song.title}
         </span>
       </div>
-      <span className="font-mono text-[10px] text-white/30 hidden sm:block">
+      <span className="font-mono text-[10px] text-white/30 hidden sm:block flex-shrink-0">
         {song.artist}
       </span>
-      <span className="font-mono text-[10px] text-white/15">
+      <span className="font-mono text-[10px] text-white/15 hidden sm:block flex-shrink-0">
+        {song.country}
+      </span>
+      <span className="font-mono text-[10px] text-white/15 flex-shrink-0">
         {song.year}
       </span>
     </motion.div>
@@ -198,17 +293,74 @@ function FloatingText({ text, delay }: { text: string; delay: number }) {
   );
 }
 
+function VideoCard({ video, index }: { video: typeof vintageVideos[0]; index: number }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [playing, setPlaying] = useState(false);
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 50 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.9, delay: index * 0.2 }}
+      className="relative"
+      data-testid={`video-card-${index}`}
+    >
+      <div className="border border-white/10 overflow-hidden">
+        <div className="relative aspect-video bg-black">
+          {playing ? (
+            <iframe
+              src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0&modestbranding=1`}
+              className="absolute inset-0 w-full h-full"
+              allow="autoplay; encrypted-media"
+              allowFullScreen
+              title={video.title}
+            />
+          ) : (
+            <div
+              className="absolute inset-0 cursor-pointer group"
+              onClick={() => setPlaying(true)}
+            >
+              <img
+                src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
+                alt={video.title}
+                className="w-full h-full object-cover grayscale opacity-60 group-hover:opacity-80 transition-opacity duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <motion.div
+                  whileHover={{ scale: 1.1 }}
+                  className="w-16 h-16 rounded-full border border-white/30 flex items-center justify-center bg-black/30 backdrop-blur-sm"
+                >
+                  <Play className="w-6 h-6 text-white/80 ml-1" />
+                </motion.div>
+              </div>
+            </div>
+          )}
+        </div>
+        <div className="p-4 sm:p-6">
+          <h3 className="font-serif text-lg sm:text-xl text-white/80 mb-2">{video.title}</h3>
+          <p className="font-mono text-[10px] text-white/30 leading-relaxed">{video.description}</p>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null);
   const finalRef = useRef<HTMLDivElement>(null);
   const [revealed, setRevealed] = useState(false);
   const [currentPhrase, setCurrentPhrase] = useState(0);
+  const [currentSong, setCurrentSong] = useState<number | null>(null);
+  const [isPlayerVisible, setIsPlayerVisible] = useState(false);
 
   const finalInView = useInView(finalRef, { once: true, margin: "-200px" });
 
   const { scrollYProgress } = useScroll({ target: containerRef });
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
-  const heroScale = useTransform(scrollYProgress, [0, 0.08], [1, 0.96]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.06], [1, 0]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.06], [1, 0.96]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -224,10 +376,34 @@ export default function Home() {
     }
   }, [finalInView]);
 
+  const handlePlaySong = useCallback((index: number) => {
+    if (currentSong === index) {
+      setCurrentSong(null);
+      setIsPlayerVisible(false);
+    } else {
+      setCurrentSong(index);
+      setIsPlayerVisible(true);
+    }
+  }, [currentSong]);
+
+  const handleNextSong = useCallback(() => {
+    setCurrentSong((prev) => {
+      if (prev === null) return 0;
+      return (prev + 1) % loveSongs.length;
+    });
+  }, []);
+
+  const handlePrevSong = useCallback(() => {
+    setCurrentSong((prev) => {
+      if (prev === null) return loveSongs.length - 1;
+      return (prev - 1 + loveSongs.length) % loveSongs.length;
+    });
+  }, []);
+
   const floatingWords = [
-    "amour", "love", "amore", "liebe", "amor", "koi",
-    "szerelem", "cinta", "ishq", "eros", "sarang", "pyar",
-    "mahal", "grá", "kärlek", "dashuria",
+    "amour", "love", "amore", "liebe", "amor", "a\u015fk",
+    "\u062d\u0628", "cinta", "ishq", "eros", "sarang", "pyar",
+    "M & N", "mahal", "k\u00e4rlek", "sevgi",
   ];
 
   return (
@@ -238,6 +414,95 @@ export default function Home() {
           <FloatingText key={word} text={word} delay={i * 1.5} />
         ))}
       </div>
+
+      {/* ==================== YOUTUBE AUDIO PLAYER (hidden, for seamless music) ==================== */}
+      {currentSong !== null && (
+        <div className="fixed -left-[9999px] -top-[9999px] w-0 h-0 overflow-hidden" aria-hidden="true">
+          <iframe
+            key={currentSong}
+            src={`https://www.youtube.com/embed/${loveSongs[currentSong].youtubeId}?autoplay=1&loop=0&rel=0`}
+            allow="autoplay; encrypted-media"
+            title="Now Playing"
+            width="1"
+            height="1"
+          />
+        </div>
+      )}
+
+      {/* ==================== STICKY MUSIC PLAYER BAR ==================== */}
+      <AnimatePresence>
+        {isPlayerVisible && currentSong !== null && (
+          <motion.div
+            initial={{ y: 100, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 100, opacity: 0 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-t border-white/5"
+            data-testid="music-player"
+          >
+            <div className="max-w-4xl mx-auto px-4 py-3 flex items-center gap-4">
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={handlePrevSong}
+                  className="p-1 text-white/40 hover:text-white/80 transition-colors"
+                  data-testid="button-prev-song"
+                >
+                  <SkipBack className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => handlePlaySong(currentSong)}
+                  className="p-2 text-red-400 hover:text-red-300 transition-colors"
+                  data-testid="button-pause-song"
+                >
+                  <Pause className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={handleNextSong}
+                  className="p-1 text-white/40 hover:text-white/80 transition-colors"
+                  data-testid="button-next-song"
+                >
+                  <SkipForward className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="flex-1 min-w-0">
+                <div className="font-serif text-sm text-white/80 truncate">
+                  {loveSongs[currentSong].title}
+                </div>
+                <div className="font-mono text-[9px] text-white/30 truncate">
+                  {loveSongs[currentSong].artist} &middot; {loveSongs[currentSong].country}, {loveSongs[currentSong].year}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1">
+                {[...Array(5)].map((_, i) => (
+                  <motion.div
+                    key={i}
+                    animate={{ height: [3, 6 + Math.random() * 10, 3] }}
+                    transition={{
+                      duration: 0.6 + Math.random() * 0.4,
+                      repeat: Infinity,
+                      delay: i * 0.1,
+                    }}
+                    className="w-[2px] bg-red-500/50 rounded-full"
+                    style={{ minHeight: 3 }}
+                  />
+                ))}
+              </div>
+
+              <a
+                href={`https://www.youtube.com/watch?v=${loveSongs[currentSong].youtubeId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-1 text-white/20 hover:text-white/50 transition-colors"
+                data-testid="link-youtube"
+              >
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* ==================== HERO SECTION ==================== */}
       <motion.section
@@ -260,6 +525,15 @@ export default function Home() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.3 }}
+            className="mb-6"
+          >
+            <Monogram />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.5 }}
             className="mb-8"
           >
             <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.5em] uppercase text-red-500/60">
@@ -292,7 +566,7 @@ export default function Home() {
           >
             A love letter from every corner of the world.
             <br />
-            Because every day is love, and every love story is yours.
+            From Istanbul to Al-Madinah, and every heartbeat in between.
           </motion.p>
 
           <motion.div
@@ -310,10 +584,9 @@ export default function Home() {
           </motion.div>
         </motion.div>
 
-        {/* Editorial masthead lines */}
         <div className="absolute top-6 left-6 sm:top-10 sm:left-10">
           <div className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/15">
-            Est. Every Day
+            Est. The Day M Met N
           </div>
         </div>
         <div className="absolute top-6 right-6 sm:top-10 sm:right-10">
@@ -323,7 +596,12 @@ export default function Home() {
         </div>
         <div className="absolute bottom-10 left-6 sm:left-10">
           <div className="font-mono text-[9px] tracking-[0.2em] text-white/10">
-            All the love in the world, printed for you.
+            All the love in the world, printed for you alone.
+          </div>
+        </div>
+        <div className="absolute bottom-10 right-6 sm:right-10">
+          <div className="font-mono text-[9px] tracking-[0.2em] text-red-500/10">
+            M &hearts; N
           </div>
         </div>
       </motion.section>
@@ -337,9 +615,12 @@ export default function Home() {
             <div className="h-px w-16 bg-red-600/30" />
           </div>
           <p className="font-serif text-2xl sm:text-3xl md:text-4xl text-white/60 italic leading-relaxed">
-            "Love has been written in every language,<br />
+            &ldquo;Love has been written in every language,<br />
             spoken in every accent,<br />
-            and it always sounds like <span className="text-red-400">you</span>."
+            and it always sounds like <span className="text-red-400">you</span>.&rdquo;
+          </p>
+          <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/15 mt-8">
+            From the shores of the Mediterranean to the minarets of Medina
           </p>
         </div>
       </section>
@@ -347,7 +628,6 @@ export default function Home() {
       {/* ==================== LOVE LETTERS SECTION ==================== */}
       <section className="relative py-20 sm:py-32 px-4" data-testid="section-letters">
         <div className="max-w-5xl mx-auto">
-          {/* Section header - editorial magazine style */}
           <div className="mb-16 sm:mb-24">
             <div className="flex flex-wrap items-center gap-4 mb-6">
               <Globe className="w-4 h-4 text-red-500/60" />
@@ -361,13 +641,12 @@ export default function Home() {
                 <span className="italic text-red-400/80">from the Heart</span>
               </h2>
               <p className="font-mono text-[10px] tracking-wide text-white/25 max-w-xs leading-relaxed pb-2">
-                Love letters discovered across continents and centuries. Each one a testament that the heart speaks one universal language.
+                Love letters discovered across continents and centuries. From ancient olive groves to moonlit minarets. Each one proof that the heart speaks one universal language.
               </p>
             </div>
             <div className="mt-8 h-px w-full bg-gradient-to-r from-white/10 via-red-600/20 to-transparent" />
           </div>
 
-          {/* Letters grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {loveLetters.map((letter, i) => (
               <LetterCard key={i} letter={letter} index={i} />
@@ -406,7 +685,6 @@ export default function Home() {
       {/* ==================== RADIO / MUSIC SECTION ==================== */}
       <section className="relative py-20 sm:py-32 px-4" data-testid="section-radio">
         <div className="max-w-4xl mx-auto">
-          {/* Section header */}
           <div className="mb-16 sm:mb-20">
             <div className="flex flex-wrap items-center gap-4 mb-6">
               <Radio className="w-4 h-4 text-red-500/60" />
@@ -418,15 +696,17 @@ export default function Home() {
               Radio<br />
               <span className="italic text-red-400/80">Valentine</span>
             </h2>
+            <p className="font-mono text-[10px] text-white/25 tracking-wide max-w-md mb-6">
+              Click any song to play. Love songs from France, Turkey, Egypt, the Americas, and beyond &mdash; because love speaks every language.
+            </p>
             <div className="h-px w-full bg-gradient-to-r from-white/10 via-red-600/20 to-transparent mb-8" />
 
-            {/* Radio visualizer */}
             <div className="flex items-center gap-3 mb-4">
               <div className="relative flex items-center gap-1">
                 {[...Array(12)].map((_, i) => (
                   <motion.div
                     key={i}
-                    animate={{ height: [4, 8 + Math.random() * 20, 4] }}
+                    animate={{ height: currentSong !== null ? [4, 8 + Math.random() * 20, 4] : [4, 4, 4] }}
                     transition={{
                       duration: 0.8 + Math.random() * 0.6,
                       repeat: Infinity,
@@ -439,24 +719,30 @@ export default function Home() {
                 ))}
               </div>
               <span className="font-mono text-[10px] text-red-500/40 tracking-wider">
-                NOW PLAYING
+                {currentSong !== null ? "NOW PLAYING" : "SELECT A SONG"}
               </span>
-              <motion.div
-                animate={{ opacity: [1, 0.3, 1] }}
-                transition={{ duration: 1.5, repeat: Infinity }}
-                className="w-1.5 h-1.5 rounded-full bg-red-500"
-              />
+              {currentSong !== null && (
+                <motion.div
+                  animate={{ opacity: [1, 0.3, 1] }}
+                  transition={{ duration: 1.5, repeat: Infinity }}
+                  className="w-1.5 h-1.5 rounded-full bg-red-500"
+                />
+              )}
             </div>
           </div>
 
-          {/* Song list */}
           <div className="mb-12">
             {loveSongs.map((song, i) => (
-              <SongRow key={i} song={song} index={i} />
+              <SongRow
+                key={i}
+                song={song}
+                index={i}
+                isPlaying={currentSong === i}
+                onPlay={() => handlePlaySong(i)}
+              />
             ))}
           </div>
 
-          {/* Poetic phrase under radio */}
           <div className="mt-12 pt-8 border-t border-white/5">
             <motion.div
               initial={{ opacity: 0 }}
@@ -466,10 +752,13 @@ export default function Home() {
               className="text-center"
             >
               <p className="font-serif text-lg sm:text-xl md:text-2xl text-white/50 italic leading-relaxed mb-4">
-                "Because every love song has you in it,
+                &ldquo;Because every love song has you in it,
               </p>
-              <p className="font-serif text-lg sm:text-xl md:text-2xl text-white/50 italic leading-relaxed mb-8">
-                because all the tunes resemble you."
+              <p className="font-serif text-lg sm:text-xl md:text-2xl text-white/50 italic leading-relaxed mb-2">
+                because all the tunes resemble you.&rdquo;
+              </p>
+              <p className="font-mono text-[9px] text-red-500/20 tracking-[0.3em] uppercase mt-4 mb-8">
+                &mdash; M, to N, always
               </p>
               <div className="flex items-center gap-3 justify-center">
                 <div className="h-px w-8 bg-red-600/30" />
@@ -478,6 +767,46 @@ export default function Home() {
               </div>
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* ==================== VINTAGE VIDEO SECTION ==================== */}
+      <section className="relative py-20 sm:py-32 px-4" data-testid="section-videos">
+        <div className="max-w-5xl mx-auto">
+          <div className="mb-16 sm:mb-20">
+            <div className="flex flex-wrap items-center gap-4 mb-6">
+              <Film className="w-4 h-4 text-red-500/60" />
+              <span className="font-mono text-[10px] tracking-[0.4em] uppercase text-red-500/60">
+                Cinema of the Heart
+              </span>
+            </div>
+            <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white leading-[0.95] mb-6">
+              Reels of<br />
+              <span className="italic text-red-400/80">Romance</span>
+            </h2>
+            <p className="font-mono text-[10px] text-white/25 tracking-wide max-w-md mb-6">
+              Love as it was captured in a gentler time. Slow dances, stolen kisses, hand-holding, and the tender gestures that never go out of style.
+            </p>
+            <div className="h-px w-full bg-gradient-to-r from-white/10 via-red-600/20 to-transparent" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            {vintageVideos.map((video, i) => (
+              <VideoCard key={i} video={video} index={i} />
+            ))}
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.5 }}
+            className="text-center mt-12 pt-8 border-t border-white/5"
+          >
+            <p className="font-serif text-lg sm:text-xl text-white/30 italic">
+              Some gestures are timeless &mdash; like the way M reaches for N&rsquo;s hand.
+            </p>
+          </motion.div>
         </div>
       </section>
 
@@ -526,6 +855,50 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ==================== M & N PERSONAL SECTION ==================== */}
+      <section className="relative py-24 sm:py-32 px-4" data-testid="section-mn">
+        <div className="absolute inset-0">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-red-900/5 rounded-full blur-[200px]" />
+        </div>
+        <div className="relative max-w-3xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.5 }}
+          >
+            <div className="font-serif text-7xl sm:text-8xl md:text-9xl text-white/5 leading-none mb-8 select-none">
+              M&amp;N
+            </div>
+            <div className="space-y-4">
+              <p className="font-serif text-xl sm:text-2xl md:text-3xl text-white/60 italic leading-relaxed">
+                Two letters. Two cities. Two hearts
+                <br />
+                that crossed continents to find each other.
+              </p>
+              <div className="flex items-center gap-6 justify-center mt-8">
+                <div className="text-center">
+                  <div className="font-mono text-[9px] tracking-[0.3em] uppercase text-red-500/40 mb-1">From</div>
+                  <div className="font-serif text-lg sm:text-xl text-white/40 italic">Istanbul</div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="h-px w-8 bg-red-600/20" />
+                  <Heart className="w-3 h-3 text-red-500/30 fill-red-500/30" />
+                  <div className="h-px w-8 bg-red-600/20" />
+                </div>
+                <div className="text-center">
+                  <div className="font-mono text-[9px] tracking-[0.3em] uppercase text-red-500/40 mb-1">To</div>
+                  <div className="font-serif text-lg sm:text-xl text-white/40 italic">Al-Madinah</div>
+                </div>
+              </div>
+              <p className="font-mono text-[9px] text-white/15 tracking-[0.3em] uppercase mt-8">
+                Where Turkey meets Arabia, love wrote its finest chapter
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* ==================== WORLDWIDE LOVE TICKER ==================== */}
       <section className="relative py-12 overflow-hidden" data-testid="section-ticker">
         <div className="border-y border-white/5 py-4">
@@ -538,13 +911,15 @@ export default function Home() {
               <div key={setIndex} className="flex items-center gap-8">
                 {[
                   "Je t'aime", "Ti amo", "Ich liebe dich", "Te quiero",
-                  "Eu te amo", "\u611b\u3057\u3066\u308B", "\u6211\u7231\u4f60", "Saranghae",
-                  "\u092e\u0948\u0902 \u0924\u0941\u092e\u0938\u0947 \u092a\u094d\u092f\u093e\u0930 \u0915\u0930\u0924\u093e \u0939\u0942\u0901", "Nakupenda",
-                  "S'agap\u00f3", "Kocham ci\u0119", "Ik hou van je",
-                  "Mahal kita", "Jag \u00e4lskar dig",
+                  "Seni seviyorum", "\u0623\u062d\u0628\u0643", "Eu te amo",
+                  "\u611b\u3057\u3066\u308B", "\u6211\u7231\u4f60", "Saranghae",
+                  "S'agap\u00f3", "Kocham ci\u0119",
+                  "Nakupenda", "Mahal kita", "M & N",
                 ].map((phrase, i) => (
                   <span key={`${setIndex}-${i}`} className="flex items-center gap-8">
-                    <span className="font-serif text-lg sm:text-xl italic text-white/15">{phrase}</span>
+                    <span className={`font-serif text-lg sm:text-xl italic ${
+                      phrase === "M & N" ? "text-red-500/30" : "text-white/15"
+                    }`}>{phrase}</span>
                     <Heart className="w-2.5 h-2.5 text-red-600/20 fill-red-600/20 flex-shrink-0" />
                   </span>
                 ))}
@@ -573,7 +948,7 @@ export default function Home() {
             transition={{ duration: 2, delay: 0.5 }}
           >
             <div className="font-mono text-[10px] tracking-[0.5em] uppercase text-red-500/40 mb-12">
-              The question that echoes through every love letter
+              The question that echoes from Istanbul to Medina
             </div>
           </motion.div>
 
@@ -634,8 +1009,15 @@ export default function Home() {
                 </motion.div>
 
                 <p className="font-serif text-lg sm:text-xl text-white/40 italic max-w-md mx-auto">
-                  Every love letter, every song, every whisper across every ocean &mdash; they were all leading here. To this moment. To you.
+                  Every love letter, every song, every whisper from Istanbul to Al-Madinah &mdash; they were all leading here. To this moment. To us.
                 </p>
+
+                <div className="mt-6">
+                  <Monogram />
+                  <p className="font-mono text-[9px] text-red-500/25 tracking-[0.4em] uppercase mt-4">
+                    Forever &amp; always, across every border
+                  </p>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -643,10 +1025,13 @@ export default function Home() {
       </section>
 
       {/* ==================== FOOTER ==================== */}
-      <footer className="relative py-16 px-4 border-t border-white/5" data-testid="footer">
+      <footer className={`relative py-16 px-4 border-t border-white/5 ${isPlayerVisible ? "pb-28" : ""}`} data-testid="footer">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="font-serif text-2xl sm:text-3xl italic text-white/20 mb-8">
+          <div className="font-serif text-2xl sm:text-3xl italic text-white/20 mb-4">
             Forever & Always
+          </div>
+          <div className="font-serif text-lg italic text-red-500/15 mb-8">
+            M & N
           </div>
           <div className="flex items-center gap-3 justify-center mb-8">
             <div className="h-px w-12 bg-red-600/20" />
@@ -663,7 +1048,7 @@ export default function Home() {
       <div className="fixed left-4 top-1/2 -translate-y-1/2 z-20 hidden lg:flex flex-col items-center gap-2">
         <div className="w-px h-16 bg-white/10" />
         <span className="font-mono text-[8px] tracking-[0.3em] text-white/15 rotate-[-90deg] whitespace-nowrap">
-          FOREVER VALENTINE
+          M &hearts; N
         </span>
         <div className="w-px h-16 bg-white/10" />
       </div>
