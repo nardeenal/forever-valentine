@@ -1536,7 +1536,7 @@ export default function Home() {
             <div className="h-px w-12 bg-red-600/20" />
           </div>
           <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/15 flex items-center gap-2 justify-center flex-wrap">
-            Written with love, for the cloud that fills my sky
+            Written with love, for the cloud that fills the sky
             <Cloud className="w-3 h-3 text-white/10" />
           </p>
         </div>
