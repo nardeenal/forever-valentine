@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
-import { Heart, Radio, ChevronDown, Globe, Feather, Music, Play, Pause, SkipForward, SkipBack, ExternalLink, Film } from "lucide-react";
+import { Heart, Radio, ChevronDown, Globe, Feather, Music, Play, Pause, SkipForward, SkipBack, ExternalLink, Film, Cloud } from "lucide-react";
 
 const loveLetters = [
   {
@@ -150,6 +150,7 @@ const editorialPhrases = [
   "\u201cThe kiss is more important than the lips.\u201d \u2014 Nizar Qabbani",
   "\u201cHow do I love thee? Let me count the ways.\u201d \u2014 Elizabeth Barrett Browning",
   "\u201cWe have on this earth what makes life worth living.\u201d \u2014 Mahmoud Darwish",
+  "\u201cShe was a cloud \u2014 and he, the sky that would never let her go.\u201d \u2014 M, to N",
 ];
 
 function Monogram() {
@@ -528,6 +529,16 @@ export default function Home() {
         <div className="absolute inset-0">
           <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-red-900/10 rounded-full blur-[150px]" />
           <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-red-800/8 rounded-full blur-[120px]" />
+          <motion.div
+            animate={{ x: [0, 30, 0], y: [0, -10, 0], opacity: [0.03, 0.06, 0.03] }}
+            transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-[15%] right-[20%] w-48 h-20 bg-white/[0.03] rounded-full blur-[60px]"
+          />
+          <motion.div
+            animate={{ x: [0, -20, 0], y: [0, 8, 0], opacity: [0.02, 0.05, 0.02] }}
+            transition={{ duration: 25, repeat: Infinity, ease: "easeInOut", delay: 5 }}
+            className="absolute top-[30%] left-[15%] w-36 h-16 bg-white/[0.02] rounded-full blur-[50px]"
+          />
         </div>
 
         <motion.div
@@ -584,6 +595,16 @@ export default function Home() {
             From Istanbul to Al-Madinah, and every heartbeat in between.
           </motion.p>
 
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.5, delay: 2 }}
+            className="font-mono text-[9px] tracking-[0.25em] text-white/15 mt-4 flex items-center gap-2 justify-center"
+          >
+            <Cloud className="w-3 h-3 text-white/10" />
+            For the girl whose name means cloud
+          </motion.p>
+
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -635,7 +656,7 @@ export default function Home() {
             and it always sounds like <span className="text-red-400">you</span>.&rdquo;
           </p>
           <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/15 mt-8">
-            From the minarets of Istanbul to the gardens of Al-Madinah
+            She drifts like a cloud between Istanbul and Al-Madinah
           </p>
         </div>
       </section>
@@ -833,7 +854,7 @@ export default function Home() {
               {
                 number: "365",
                 label: "Days of loving you",
-                sub: "Every sunrise is a love letter",
+                sub: "Every cloud in the sky reminds me",
               },
               {
                 number: "8,760",
@@ -891,6 +912,11 @@ export default function Home() {
                 <br />
                 that crossed continents to find each other.
               </p>
+              <p className="font-serif text-base sm:text-lg text-white/30 italic mt-2">
+                Her name means <span className="text-red-400/60">cloud</span> &mdash;
+                <br className="sm:hidden" />
+                and like a cloud, she carries rain and light wherever she goes.
+              </p>
               <div className="flex items-center gap-6 justify-center mt-8">
                 <div className="text-center">
                   <div className="font-mono text-[9px] tracking-[0.3em] uppercase text-red-500/40 mb-1">From</div>
@@ -906,8 +932,9 @@ export default function Home() {
                   <div className="font-serif text-lg sm:text-xl text-white/40 italic">Al-Madinah</div>
                 </div>
               </div>
-              <p className="font-mono text-[9px] text-white/15 tracking-[0.3em] uppercase mt-8">
-                Where Turkey meets Arabia, love wrote its finest chapter
+              <p className="font-mono text-[9px] text-white/15 tracking-[0.3em] uppercase mt-8 flex items-center gap-2 justify-center flex-wrap">
+                <Cloud className="w-3 h-3 text-white/10" />
+                Where Turkey meets Arabia, a cloud settled into his sky forever
               </p>
             </div>
           </motion.div>
@@ -963,7 +990,7 @@ export default function Home() {
             transition={{ duration: 2, delay: 0.5 }}
           >
             <div className="font-mono text-[10px] tracking-[0.5em] uppercase text-red-500/40 mb-12">
-              The question that echoes from Istanbul to Medina
+              The question that drifts like a cloud from Istanbul to Medina
             </div>
           </motion.div>
 
@@ -1027,6 +1054,10 @@ export default function Home() {
                   Every love letter, every song, every whisper from Istanbul to Al-Madinah &mdash; they were all leading here. To this moment. To us.
                 </p>
 
+                <p className="font-serif text-sm text-white/20 italic max-w-sm mx-auto mt-4">
+                  You are the cloud that finally rained love into my life.
+                </p>
+
                 <div className="mt-6">
                   <Monogram />
                   <p className="font-mono text-[9px] text-red-500/25 tracking-[0.4em] uppercase mt-4">
@@ -1053,8 +1084,9 @@ export default function Home() {
             <Heart className="w-3 h-3 text-red-600/30 fill-red-600/30" />
             <div className="h-px w-12 bg-red-600/20" />
           </div>
-          <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/15">
-            Written with love, in every language, for you alone.
+          <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/15 flex items-center gap-2 justify-center flex-wrap">
+            Written with love, for the cloud that fills his sky
+            <Cloud className="w-3 h-3 text-white/10" />
           </p>
         </div>
       </footer>

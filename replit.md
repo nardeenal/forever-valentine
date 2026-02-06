@@ -27,11 +27,12 @@ An immersive, editorial-style Valentine's love website personalized for M & N. B
 
 ## Personalization
 - Initials **M & N** woven throughout: hero monogram, masthead, side markers, ticker, quotes, footer
+- **N's name means "cloud"** — cloud imagery and metaphors woven throughout: hero subtitle, editorial divider, M & N section, editorial carousel quote, final question intro, stats section, footer. Subtle animated cloud shapes drift in hero background.
 - Cultural love letters from **Medina**, **Istanbul**, and **Jerusalem**
 - Turkish and Arabic love songs in the radio
 - "M & N" floating as ambient text
 - "Est. The Day M Met N" in hero masthead
-- Dedicated M & N section: "Two letters. Two cities. Two hearts."
+- Dedicated M & N section: "Two letters. Two cities. Two hearts." with cloud meaning reveal
 
 ## Project Structure
 - `client/src/pages/home.tsx` - Main immersive page with all sections
