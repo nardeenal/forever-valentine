@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
-import { Heart, Radio, ChevronDown, Globe, Feather, Music, Play, Pause, SkipForward, SkipBack, ExternalLink, Film, Cloud, Send, PenLine } from "lucide-react";
+import { Heart, Radio, ChevronDown, Globe, Feather, Music, Play, Pause, SkipForward, SkipBack, ExternalLink, Film, Cloud, Send, PenLine, Infinity, Sparkles } from "lucide-react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import type { LoveLetter as SubmittedLetter } from "@shared/schema";
@@ -429,6 +429,53 @@ function SubmittedLetterCard({ letter, index }: { letter: SubmittedLetter; index
             To {letter.recipientName}
           </span>
         </div>
+
+        <div className="absolute -top-3 -right-3 w-6 h-6 border border-red-600/20 rotate-45 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+      </div>
+    </motion.div>
+  );
+}
+
+function LifetimeCard({ item, index }: { item: { era: string; year: string; title: string; story: string; source: string; tag: string }; index: number }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 50 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.9, delay: 0.1 }}
+      className="relative group"
+      data-testid={`lifetime-${index}`}
+    >
+      <div className="border border-white/10 p-6 sm:p-8 md:p-10 relative overflow-visible">
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-red-600/30 to-transparent" />
+
+        <div className="flex flex-wrap items-center gap-4 mb-6">
+          <Sparkles className="w-3 h-3 text-red-500/50" />
+          <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-red-500/60">
+            {item.era}
+          </span>
+          <span className="w-px h-3 bg-white/20" />
+          <span className="font-mono text-[10px] tracking-[0.2em] text-white/25">
+            {item.year}
+          </span>
+          <span className="font-mono text-[8px] tracking-[0.2em] text-red-400/30 ml-auto">
+            {item.tag}
+          </span>
+        </div>
+
+        <h3 className="font-serif text-xl sm:text-2xl md:text-3xl font-light text-white/80 mb-4">
+          {item.title}
+        </h3>
+
+        <p className="font-serif text-sm sm:text-base leading-relaxed text-white/50 mb-6 italic">
+          {item.story}
+        </p>
+
+        <span className="font-mono text-[9px] tracking-[0.1em] text-white/20">
+          {item.source}
+        </span>
 
         <div className="absolute -top-3 -right-3 w-6 h-6 border border-red-600/20 rotate-45 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
       </div>
@@ -1116,6 +1163,116 @@ export default function Home() {
           >
             <p className="font-serif text-lg sm:text-xl text-white/30 italic">
               Some gestures are timeless &mdash; like the way N reaches for M&rsquo;s hand.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ==================== LOVE IN EVERY LIFETIME SECTION ==================== */}
+      <section className="relative py-24 sm:py-32 px-4" data-testid="section-lifetimes">
+        <div className="absolute inset-0">
+          <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] bg-red-900/5 rounded-full blur-[200px]" />
+          <div className="absolute bottom-1/3 right-1/4 w-[300px] h-[300px] bg-red-800/4 rounded-full blur-[150px]" />
+        </div>
+
+        <div className="relative max-w-5xl mx-auto">
+          <div className="mb-16 sm:mb-24">
+            <div className="flex flex-wrap items-center gap-4 mb-6">
+              <Infinity className="w-4 h-4 text-red-500/60" />
+              <span className="font-mono text-[10px] tracking-[0.4em] uppercase text-red-500/60">
+                Across Every Lifetime
+              </span>
+            </div>
+            <div className="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-8">
+              <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white leading-[0.95]">
+                Love in Every<br />
+                <span className="italic text-red-400/80">Lifetime</span>
+              </h2>
+              <p className="font-mono text-[10px] tracking-wide text-white/25 max-w-xs leading-relaxed pb-2">
+                Some souls find each other again and again &mdash; across centuries, cultures, and the boundaries of death itself. These are the lovers who proved that love never truly ends.
+              </p>
+            </div>
+            <div className="mt-8 h-px w-full bg-gradient-to-r from-white/10 via-red-600/20 to-transparent" />
+          </div>
+
+          <div className="space-y-12 sm:space-y-16">
+            {[
+              {
+                era: "Ancient Greece",
+                year: "c. 400 BC",
+                title: "Plato\u2019s Original Soulmates",
+                story: "In the Symposium, Plato tells how humans were once whole beings with four arms, four legs, and two faces. Zeus split them apart, and since then each half wanders the earth searching for its other. When the two halves finally meet, they are \u201cstruck by a sense of belonging\u201d so deep that they never want to be apart again.",
+                source: "Plato, Symposium (c. 385 BC)",
+                tag: "The origin of \u201csoulmate\u201d",
+              },
+              {
+                era: "Ancient Egypt",
+                year: "c. 2400 BC",
+                title: "Isis & Osiris",
+                story: "When Set murdered Osiris and scattered his body across Egypt, Isis searched every corner of the earth to find him. She gathered every piece, breathed life back into him, and conceived their son Horus. Even death could not sever their bond \u2014 she loved him back to life.",
+                source: "Egyptian mythology, Pyramid Texts",
+                tag: "Love that conquered death",
+              },
+              {
+                era: "Arabia",
+                year: "7th century",
+                title: "Qays & Layla",
+                story: "Qays loved Layla so completely that people called him Majnun \u2014 \u201cthe madman.\u201d When her family forbade their union, he wandered the desert for decades, carving her name into rocks and reciting poetry to the sky. He was found dead near her grave. In Sufi tradition, their love transcends the physical \u2014 they are together in every realm beyond this one.",
+                source: "Diwan Majnun Layla, Najd, Arabia",
+                tag: "Love as divine madness",
+              },
+              {
+                era: "Ancient Greece",
+                year: "c. 800 BC",
+                title: "Orpheus & Eurydice",
+                story: "When Eurydice died, Orpheus walked into the underworld itself, playing music so beautiful that even Hades wept. He was given one chance to bring her back \u2014 but could not look at her until they reached the surface. He turned. She vanished. He spent the rest of his life singing only for her, until the gods reunited them in the afterlife forever.",
+                source: "Virgil, Georgics IV; Ovid, Metamorphoses X",
+                tag: "Love that walked through death",
+              },
+              {
+                era: "China",
+                year: "c. 200 BC",
+                title: "The Cowherd & The Weaver Girl",
+                story: "Niulang, a mortal cowherd, and Zhinu, a celestial weaver, fell so deeply in love that the heavens separated them with the Milky Way. But once a year, on the seventh day of the seventh month, all the magpies in the world form a bridge across the stars so they can hold each other again. They have been meeting this way for thousands of years.",
+                source: "Chinese mythology, Qixi Festival",
+                tag: "Eternal reunion across the stars",
+              },
+              {
+                era: "Modern Research",
+                year: "1988",
+                title: "Dr. Ian Stevenson\u2019s Twin Study",
+                story: "At the University of Virginia, Dr. Stevenson documented 42 pairs of twins who remembered past lives. In every single verified case, the twins had known each other before \u2014 as married couples, siblings, or close companions. Five pairs had been husband and wife in their previous life. The research suggests we return to find each other, lifetime after lifetime.",
+                source: "University of Virginia, Division of Perceptual Studies",
+                tag: "Scientific evidence of returning souls",
+              },
+              {
+                era: "Modern Research",
+                year: "1994",
+                title: "Elizabeth & Pedro",
+                story: "Psychiatrist Dr. Brian Weiss had two patients who had never met. In separate sessions, both began describing identical past-life memories \u2014 the same places, the same era, the same love. They had found each other across multiple lifetimes in different genders, cultures, and centuries. Each time, they fell in love again.",
+                source: "Dr. Brian Weiss, Only Love Is Real (1996)",
+                tag: "Lovers who kept finding each other",
+              },
+            ].map((item, i) => (
+              <LifetimeCard key={i} item={item} index={i} />
+            ))}
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.5 }}
+            className="text-center mt-16 pt-8 border-t border-white/5"
+          >
+            <p className="font-serif text-lg sm:text-xl md:text-2xl text-white/50 italic leading-relaxed mb-4">
+              &ldquo;I am convinced we have been together in every lifetime,
+            </p>
+            <p className="font-serif text-lg sm:text-xl md:text-2xl text-white/50 italic leading-relaxed mb-2">
+              and the lifetimes after.&rdquo;
+            </p>
+            <p className="font-mono text-[9px] text-red-500/20 tracking-[0.3em] uppercase mt-4">
+              &mdash; N, to M, in this life and every one before
             </p>
           </motion.div>
         </div>

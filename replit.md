@@ -20,11 +20,12 @@ An immersive, editorial-style Valentine's love website created by N for M. Black
 4. **Animated Quote Carousel** - Cycling poetic phrases referencing N & M
 5. **Radio Valentine** - 16 clickable love songs from 12 countries, with sticky player bar
 6. **Gestures of Romance** - 6 stock images of romantic gestures with hover effects
-7. **Every Day Is Love** - Statistics section (365 days, 8760 hours, infinity reasons)
-8. **N & M Section** - Personal section with subtle cloud meaning reveal
-9. **Worldwide Love Ticker** - Scrolling "I love you" in many languages
-10. **Final Question** - "Will you be my forever Valentine?" with "Yes, forever" button that triggers Enta Omri by Umm Kulthum
-11. **Footer** - "Forever & Always, N & M"
+7. **Love in Every Lifetime** - 7 stories of eternal lovers: Plato's soulmates, Isis & Osiris, Qays & Layla, Orpheus & Eurydice, Cowherd & Weaver Girl, Stevenson's twin study, Elizabeth & Pedro
+8. **Every Day Is Love** - Statistics section (365 days, 8760 hours, infinity reasons)
+9. **N & M Section** - Personal section with subtle cloud meaning reveal
+10. **Worldwide Love Ticker** - Scrolling "I love you" in many languages
+11. **Final Question** - "Will you be my forever Valentine?" with "Yes, forever" button that triggers Enta Omri by Umm Kulthum
+12. **Footer** - "Forever & Always, N & M"
 
 ## Database Schema
 - **love_letters** table: id (serial PK), sender_name, recipient_name, message, created_at
