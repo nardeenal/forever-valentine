@@ -1,6 +1,9 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
-import { Heart, Radio, ChevronDown, Globe, Feather, Music, Play, Pause, SkipForward, SkipBack, ExternalLink, Film, Cloud } from "lucide-react";
+import { Heart, Radio, ChevronDown, Globe, Feather, Music, Play, Pause, SkipForward, SkipBack, ExternalLink, Film, Cloud, Send, PenLine } from "lucide-react";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { queryClient, apiRequest } from "@/lib/queryClient";
+import type { LoveLetter as SubmittedLetter } from "@shared/schema";
 
 import gestureHands from "../assets/images/gesture-hands.jpg";
 import gestureDance from "../assets/images/gesture-dance.jpg";
@@ -114,7 +117,7 @@ const loveLetters = [
 
 const loveSongs = [
   { title: "La Vie en Rose", artist: "\u00c9dith Piaf", year: "1947", country: "France", youtubeId: "3Ba_WoSZXvw" },
-  { title: "Enta Omri", artist: "Umm Kulthum", year: "1964", country: "Egypt", youtubeId: "XPGHpBOt5sE" },
+  { title: "Enta Omri", artist: "Umm Kulthum", year: "1964", country: "Egypt", youtubeId: "6YjW05dqec8" },
   { title: "Seni Seviyorum", artist: "Tarkan", year: "2006", country: "Turkey", youtubeId: "HVL7Y-MBa6I" },
   { title: "B\u00e9same Mucho", artist: "Consuelo Velazquez", year: "1940", country: "Mexico", youtubeId: "KXDhMIhQXEA" },
   { title: "Aishiteru", artist: "Kouji Tamaki", year: "2005", country: "Japan", youtubeId: "bSa7px9m-nQ" },
@@ -364,13 +367,234 @@ function GestureCard({ gesture, index }: { gesture: typeof romanceGestures[0]; i
   );
 }
 
+function SubmittedLetterCard({ letter, index }: { letter: SubmittedLetter; index: number }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isEven = index % 2 === 0;
+
+  const timeAgo = (date: string | Date) => {
+    const now = new Date();
+    const then = new Date(date);
+    const diff = Math.floor((now.getTime() - then.getTime()) / 1000);
+    if (diff < 60) return "just now";
+    if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+    if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+    return `${Math.floor(diff / 86400)}d ago`;
+  };
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 60, rotate: isEven ? -1 : 1 }}
+      animate={isInView ? { opacity: 1, y: 0, rotate: isEven ? -0.5 : 0.5 } : {}}
+      transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+      className="relative group"
+      data-testid={`submitted-letter-${letter.id}`}
+    >
+      <div className="border border-red-600/15 bg-red-950/5 p-6 sm:p-8 md:p-10 relative overflow-visible">
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-red-600/30 to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-red-600/15 to-transparent" />
+
+        <div className="flex flex-wrap items-center gap-4 mb-6">
+          <PenLine className="w-3 h-3 text-red-500/50" />
+          <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-red-500/60">
+            Written with love
+          </span>
+          <span className="w-px h-3 bg-white/20" />
+          <span className="font-mono text-[10px] tracking-[0.2em] text-white/25">
+            {timeAgo(letter.createdAt)}
+          </span>
+        </div>
+
+        <p className="font-serif text-base sm:text-lg md:text-xl leading-relaxed text-white/80 mb-6 italic">
+          &ldquo;{letter.message}&rdquo;
+        </p>
+
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/40">
+            From {letter.senderName}
+          </span>
+          <span className="font-serif text-sm italic text-red-400/50">
+            To {letter.recipientName}
+          </span>
+        </div>
+
+        <div className="absolute -top-3 -right-3 w-6 h-6 border border-red-600/20 rotate-45 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+      </div>
+    </motion.div>
+  );
+}
+
+function WriteLetterForm({ onSuccess }: { onSuccess: () => void }) {
+  const [senderName, setSenderName] = useState("");
+  const [recipientName, setRecipientName] = useState("");
+  const [message, setMessage] = useState("");
+  const [sent, setSent] = useState(false);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  const [error, setError] = useState("");
+
+  const mutation = useMutation({
+    mutationFn: async (data: { senderName: string; recipientName: string; message: string }) => {
+      const res = await apiRequest("POST", "/api/letters", data);
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/letters"] });
+      setSenderName("");
+      setRecipientName("");
+      setMessage("");
+      setError("");
+      setSent(true);
+      setTimeout(() => setSent(false), 3000);
+      onSuccess();
+    },
+    onError: () => {
+      setError("Something went wrong. Please try again.");
+    },
+  });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 40 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 1 }}
+      className="border border-white/10 p-6 sm:p-8 md:p-10 relative"
+      data-testid="write-letter-form"
+    >
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-red-600/40 to-transparent" />
+
+      <div className="flex flex-wrap items-center gap-4 mb-8">
+        <PenLine className="w-4 h-4 text-red-500/60" />
+        <span className="font-mono text-[10px] tracking-[0.4em] uppercase text-red-500/60">
+          Write Your Own
+        </span>
+      </div>
+
+      <h3 className="font-serif text-2xl sm:text-3xl font-light text-white/80 mb-2">
+        Add your letter to the collection
+      </h3>
+      <p className="font-mono text-[10px] text-white/25 mb-8">
+        Write a love letter and it will appear alongside history&rsquo;s greatest romantics.
+      </p>
+
+      <AnimatePresence mode="wait">
+        {sent ? (
+          <motion.div
+            key="sent"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            className="text-center py-12"
+          >
+            <motion.div
+              animate={{ scale: [1, 1.2, 1] }}
+              transition={{ duration: 1.5, repeat: 2 }}
+            >
+              <Heart className="w-8 h-8 text-red-500 mx-auto fill-red-500/60 mb-4" />
+            </motion.div>
+            <p className="font-serif text-xl text-white/60 italic">Your letter has been sent with love.</p>
+          </motion.div>
+        ) : (
+          <motion.form
+            key="form"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (senderName.trim() && recipientName.trim() && message.trim()) {
+                mutation.mutate({ senderName: senderName.trim(), recipientName: recipientName.trim(), message: message.trim() });
+              }
+            }}
+            className="space-y-6"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/30 block mb-2">
+                  From
+                </label>
+                <input
+                  type="text"
+                  value={senderName}
+                  onChange={(e) => setSenderName(e.target.value)}
+                  placeholder="Your name"
+                  required
+                  maxLength={50}
+                  className="w-full bg-transparent border border-white/10 px-4 py-3 font-serif text-sm text-white/80 placeholder:text-white/15 focus:border-red-600/40 focus:outline-none transition-colors"
+                  data-testid="input-sender-name"
+                />
+              </div>
+              <div>
+                <label className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/30 block mb-2">
+                  To
+                </label>
+                <input
+                  type="text"
+                  value={recipientName}
+                  onChange={(e) => setRecipientName(e.target.value)}
+                  placeholder="Their name"
+                  required
+                  maxLength={50}
+                  className="w-full bg-transparent border border-white/10 px-4 py-3 font-serif text-sm text-white/80 placeholder:text-white/15 focus:border-red-600/40 focus:outline-none transition-colors"
+                  data-testid="input-recipient-name"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/30 block mb-2">
+                Your letter
+              </label>
+              <textarea
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Write your love letter..."
+                required
+                maxLength={1000}
+                rows={5}
+                className="w-full bg-transparent border border-white/10 px-4 py-3 font-serif text-sm text-white/80 placeholder:text-white/15 focus:border-red-600/40 focus:outline-none transition-colors resize-none"
+                data-testid="input-letter-message"
+              />
+              <span className="font-mono text-[9px] text-white/15 mt-1 block text-right">
+                {message.length}/1000
+              </span>
+            </div>
+
+            {error && (
+              <p className="font-mono text-[10px] text-red-400/80" data-testid="text-letter-error">{error}</p>
+            )}
+
+            <button
+              type="submit"
+              disabled={mutation.isPending || !senderName.trim() || !recipientName.trim() || !message.trim()}
+              className="flex items-center gap-3 px-6 py-3 border border-red-600/30 text-red-400/80 font-mono text-[10px] tracking-[0.3em] uppercase hover:bg-red-600/10 hover:border-red-600/50 transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed"
+              data-testid="button-send-letter"
+            >
+              <Send className="w-3 h-3" />
+              {mutation.isPending ? "Sending..." : "Send with love"}
+            </button>
+          </motion.form>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+}
+
 export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null);
   const finalRef = useRef<HTMLDivElement>(null);
+  const lettersSectionRef = useRef<HTMLDivElement>(null);
   const [revealed, setRevealed] = useState(false);
   const [currentPhrase, setCurrentPhrase] = useState(0);
   const [currentSong, setCurrentSong] = useState<number | null>(null);
   const [isPlayerVisible, setIsPlayerVisible] = useState(false);
+  const [entaOmriPlaying, setEntaOmriPlaying] = useState(false);
+
+  const { data: submittedLetters = [] } = useQuery<SubmittedLetter[]>({
+    queryKey: ["/api/letters"],
+  });
 
   const finalInView = useInView(finalRef, { once: true, margin: "-200px" });
 
@@ -385,14 +609,15 @@ export default function Home() {
     return () => clearInterval(timer);
   }, []);
 
-  useEffect(() => {
-    if (finalInView) {
-      const timeout = setTimeout(() => setRevealed(true), 1500);
-      return () => clearTimeout(timeout);
-    }
-  }, [finalInView]);
+  const handleYesClick = useCallback(() => {
+    setRevealed(true);
+    setEntaOmriPlaying(true);
+    setCurrentSong(null);
+    setIsPlayerVisible(false);
+  }, []);
 
   const handlePlaySong = useCallback((index: number) => {
+    setEntaOmriPlaying(false);
     if (currentSong === index) {
       setCurrentSong(null);
       setIsPlayerVisible(false);
@@ -431,8 +656,21 @@ export default function Home() {
         ))}
       </div>
 
+      {/* ==================== ENTA OMRI PLAYER (triggered by Yes) ==================== */}
+      {entaOmriPlaying && (
+        <div className="fixed -left-[9999px] -top-[9999px] w-0 h-0 overflow-hidden" aria-hidden="true">
+          <iframe
+            src="https://www.youtube.com/embed/6YjW05dqec8?autoplay=1&loop=1&rel=0"
+            allow="autoplay; encrypted-media"
+            title="Enta Omri - Umm Kulthum"
+            width="1"
+            height="1"
+          />
+        </div>
+      )}
+
       {/* ==================== YOUTUBE AUDIO PLAYER (hidden, for seamless music) ==================== */}
-      {currentSong !== null && (
+      {currentSong !== null && !entaOmriPlaying && (
         <div className="fixed -left-[9999px] -top-[9999px] w-0 h-0 overflow-hidden" aria-hidden="true">
           <iframe
             key={currentSong}
@@ -662,7 +900,7 @@ export default function Home() {
       </section>
 
       {/* ==================== LOVE LETTERS SECTION ==================== */}
-      <section className="relative py-20 sm:py-32 px-4" data-testid="section-letters">
+      <section ref={lettersSectionRef} className="relative py-20 sm:py-32 px-4" data-testid="section-letters">
         <div className="max-w-5xl mx-auto">
           <div className="mb-16 sm:mb-24">
             <div className="flex flex-wrap items-center gap-4 mb-6">
@@ -687,6 +925,32 @@ export default function Home() {
             {loveLetters.map((letter, i) => (
               <LetterCard key={i} letter={letter} index={i} />
             ))}
+          </div>
+
+          {submittedLetters.length > 0 && (
+            <>
+              <div className="my-16 sm:my-20 flex items-center gap-4">
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-red-600/20 to-transparent" />
+                <span className="font-mono text-[10px] tracking-[0.4em] uppercase text-red-500/40">
+                  Letters from Readers
+                </span>
+                <div className="h-px flex-1 bg-gradient-to-l from-transparent via-red-600/20 to-transparent" />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8" data-testid="submitted-letters-grid">
+                {submittedLetters.map((letter, i) => (
+                  <SubmittedLetterCard key={letter.id} letter={letter} index={i} />
+                ))}
+              </div>
+            </>
+          )}
+
+          <div className="mt-16 sm:mt-24">
+            <WriteLetterForm onSuccess={() => {
+              setTimeout(() => {
+                lettersSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+              }, 500);
+            }} />
           </div>
         </div>
       </section>
@@ -1035,9 +1299,30 @@ export default function Home() {
             className="w-48 h-px bg-gradient-to-r from-transparent via-red-600 to-transparent mx-auto my-12"
           />
 
-          <AnimatePresence>
-            {revealed && (
+          <AnimatePresence mode="wait">
+            {!revealed ? (
               <motion.div
+                key="yes-button"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, delay: 3.2 }}
+                exit={{ opacity: 0, y: -20 }}
+              >
+                <motion.button
+                  onClick={handleYesClick}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-12 py-4 border-2 border-red-600/60 text-red-400 font-serif text-xl sm:text-2xl italic tracking-wide hover:bg-red-600/10 hover:border-red-500 transition-all duration-500"
+                  data-testid="button-yes-valentine"
+                >
+                  Yes, forever
+                  <Heart className="w-4 h-4 inline-block ml-3 fill-red-500/60 text-red-500/60" />
+                </motion.button>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="revealed"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1.5 }}
@@ -1053,6 +1338,19 @@ export default function Home() {
                 <p className="font-serif text-lg sm:text-xl text-white/40 italic max-w-md mx-auto">
                   Every love letter, every song, every whisper across continents &mdash; they were all leading here. To this moment. To us.
                 </p>
+
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 1 }}
+                  className="flex items-center gap-3 justify-center"
+                >
+                  <Music className="w-3 h-3 text-red-500/40" />
+                  <span className="font-mono text-[9px] tracking-[0.3em] uppercase text-red-500/30">
+                    Now Playing: Enta Omri &mdash; Umm Kulthum
+                  </span>
+                  <Music className="w-3 h-3 text-red-500/40" />
+                </motion.div>
 
                 <p className="font-serif text-sm text-white/20 italic max-w-sm mx-auto mt-4">
                   You are the cloud that finally rained love into my life.
