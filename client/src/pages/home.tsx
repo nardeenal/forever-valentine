@@ -107,21 +107,21 @@ const loveLetters = [
 
 const loveSongs = [
   { title: "La Vie en Rose", artist: "\u00c9dith Piaf", year: "1947", country: "France", youtubeId: "3Ba_WoSZXvw" },
-  { title: "At Last", artist: "Etta James", year: "1960", country: "USA", youtubeId: "S-cbOl96RFM" },
-  { title: "B\u00e9same Mucho", artist: "Andrea Bocelli", year: "1940", country: "Mexico", youtubeId: "KXDhMIhQXEA" },
-  { title: "Ne Me Quitte Pas", artist: "Jacques Brel", year: "1959", country: "Belgium", youtubeId: "a0Bmq5KzheE" },
-  { title: "Unchained Melody", artist: "The Righteous Brothers", year: "1965", country: "USA", youtubeId: "qiiyq2xrSI0" },
-  { title: "Can\u2019t Help Falling in Love", artist: "Elvis Presley", year: "1961", country: "USA", youtubeId: "vGJTaP6anOU" },
-  { title: "Something", artist: "The Beatles", year: "1969", country: "England", youtubeId: "UelDrZ1aFeY" },
-  { title: "Seni Seviyorum", artist: "Tarkan", year: "2006", country: "Turkey", youtubeId: "HVL7Y-MBa6I" },
-  { title: "Ahwak", artist: "Abdel Halim Hafez", year: "1957", country: "Egypt", youtubeId: "yOjKSPqzqY4" },
-  { title: "Make You Feel My Love", artist: "Adele", year: "2008", country: "England", youtubeId: "0put0_a--Ns" },
-  { title: "All of Me", artist: "John Legend", year: "2013", country: "USA", youtubeId: "450p7goxZqg" },
-  { title: "Wicked Game", artist: "Chris Isaak", year: "1989", country: "USA", youtubeId: "dlJew-Dw87I" },
-  { title: "Je T\u2019aime... Moi Non Plus", artist: "Serge Gainsbourg", year: "1969", country: "France", youtubeId: "k3Fa4lOQfbA" },
-  { title: "No One", artist: "Alicia Keys", year: "2007", country: "USA", youtubeId: "rywUS-ohqeE" },
   { title: "Enta Omri", artist: "Umm Kulthum", year: "1964", country: "Egypt", youtubeId: "XPGHpBOt5sE" },
-  { title: "Sway", artist: "Dean Martin", year: "1954", country: "USA", youtubeId: "bD0aRoMf9UA" },
+  { title: "Seni Seviyorum", artist: "Tarkan", year: "2006", country: "Turkey", youtubeId: "HVL7Y-MBa6I" },
+  { title: "B\u00e9same Mucho", artist: "Consuelo Velazquez", year: "1940", country: "Mexico", youtubeId: "KXDhMIhQXEA" },
+  { title: "Aishiteru", artist: "Kouji Tamaki", year: "2005", country: "Japan", youtubeId: "bSa7px9m-nQ" },
+  { title: "Ne Me Quitte Pas", artist: "Jacques Brel", year: "1959", country: "Belgium", youtubeId: "a0Bmq5KzheE" },
+  { title: "Ahwak", artist: "Abdel Halim Hafez", year: "1957", country: "Egypt", youtubeId: "yOjKSPqzqY4" },
+  { title: "Con Te Partir\u00f2", artist: "Andrea Bocelli", year: "1995", country: "Italy", youtubeId: "tcrfvP9NEGO" },
+  { title: "Tum Hi Ho", artist: "Arijit Singh", year: "2013", country: "India", youtubeId: "IJq0yyPjh_s" },
+  { title: "Garota de Ipanema", artist: "Tom Jobim & Astrud Gilberto", year: "1964", country: "Brazil", youtubeId: "UJkxFhFRFDA" },
+  { title: "Unchained Melody", artist: "The Righteous Brothers", year: "1965", country: "USA", youtubeId: "qiiyq2xrSI0" },
+  { title: "Habibe", artist: "Fairuz", year: "1975", country: "Lebanon", youtubeId: "8XPpnQ3yGiQ" },
+  { title: "Sabor a M\u00ed", artist: "\u00c1lvaro Carrillo", year: "1959", country: "Mexico", youtubeId: "GbXtpY1PVLU" },
+  { title: "Wicked Game", artist: "Chris Isaak", year: "1989", country: "USA", youtubeId: "dlJew-Dw87I" },
+  { title: "Eu Sei Que Vou Te Amar", artist: "Tom Jobim & Vin\u00edcius", year: "1959", country: "Brazil", youtubeId: "MqFqzr8IjLU" },
+  { title: "Quizas Quizas Quizas", artist: "Nat King Cole", year: "1958", country: "Cuba", youtubeId: "DF3FE5JMMSI" },
 ];
 
 const vintageVideos = [
@@ -590,9 +590,9 @@ export default function Home() {
             transition={{ duration: 1.5, delay: 1.6 }}
             className="font-serif text-base sm:text-lg md:text-xl text-white/50 italic max-w-xl mx-auto leading-relaxed"
           >
-            A love letter from every corner of the world.
+            A love letter from every corner of the world,
             <br />
-            From Istanbul to Al-Madinah, and every heartbeat in between.
+            and every heartbeat in between.
           </motion.p>
 
           <motion.p
@@ -656,7 +656,7 @@ export default function Home() {
             and it always sounds like <span className="text-red-400">you</span>.&rdquo;
           </p>
           <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/15 mt-8">
-            She drifts like a cloud between Istanbul and Al-Madinah
+            She drifts like a cloud across every border
           </p>
         </div>
       </section>
@@ -990,7 +990,7 @@ export default function Home() {
             transition={{ duration: 2, delay: 0.5 }}
           >
             <div className="font-mono text-[10px] tracking-[0.5em] uppercase text-red-500/40 mb-12">
-              The question that drifts like a cloud from Istanbul to Medina
+              The question that drifts like a cloud across the world
             </div>
           </motion.div>
 
@@ -1051,7 +1051,7 @@ export default function Home() {
                 </motion.div>
 
                 <p className="font-serif text-lg sm:text-xl text-white/40 italic max-w-md mx-auto">
-                  Every love letter, every song, every whisper from Istanbul to Al-Madinah &mdash; they were all leading here. To this moment. To us.
+                  Every love letter, every song, every whisper across continents &mdash; they were all leading here. To this moment. To us.
                 </p>
 
                 <p className="font-serif text-sm text-white/20 italic max-w-sm mx-auto mt-4">
