@@ -1,9 +1,20 @@
-import { useRef, useState, useEffect, useCallback } from "react";
+import { useRef, useState, useEffect, useCallback, useMemo } from "react";
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
 import { Heart, Radio, ChevronDown, Globe, Feather, Music, Play, Pause, SkipForward, SkipBack, ExternalLink, Cloud, Send, PenLine, Infinity as InfinityIcon, Sparkles } from "lucide-react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import type { LoveLetter as SubmittedLetter } from "@shared/schema";
+
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+  return isMobile;
+}
 
 
 const loveLetters = [
@@ -240,25 +251,23 @@ function Monogram() {
   );
 }
 
-function LetterCard({ letter, index }: { letter: typeof loveLetters[0]; index: number }) {
+function LetterCard({ letter, index, isMobile }: { letter: typeof loveLetters[0]; index: number; isMobile: boolean }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const isEven = index % 2 === 0;
+  const isInView = useInView(ref, { once: true, margin: isMobile ? "-30px" : "-100px" });
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 60, rotate: isEven ? -1 : 1 }}
-      animate={isInView ? { opacity: 1, y: 0, rotate: isEven ? -0.5 : 0.5 } : {}}
-      transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className="relative group"
+      initial={{ opacity: 0, y: isMobile ? 20 : 60 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: isMobile ? 0.4 : 0.9, ease: "easeOut" }}
+      className="relative"
       data-testid={`letter-card-${index}`}
     >
-      <div className="border border-white/10 p-6 sm:p-8 md:p-10 relative overflow-visible">
+      <div className="border border-white/10 p-5 sm:p-8 md:p-10 relative">
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-red-600/40 to-transparent" />
-        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-red-600/20 to-transparent" />
 
-        <div className="flex flex-wrap items-center gap-4 mb-6">
+        <div className="flex flex-wrap items-center gap-3 mb-4 sm:mb-6">
           <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-red-500/80">
             {letter.country}
           </span>
@@ -268,77 +277,66 @@ function LetterCard({ letter, index }: { letter: typeof loveLetters[0]; index: n
           </span>
         </div>
 
-        <p className="font-serif text-base sm:text-lg md:text-xl leading-relaxed text-white/80 mb-6 italic">
+        <p className="font-serif text-[15px] sm:text-lg md:text-xl leading-relaxed text-white/80 mb-4 sm:mb-6 italic">
           &ldquo;{letter.excerpt}&rdquo;
         </p>
 
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/40">
-              {letter.author}
-            </span>
-            <span className="font-mono text-[9px] tracking-[0.1em] text-white/20">
-              {letter.source}
-            </span>
-          </div>
-          <span className="font-serif text-sm italic text-red-400/60">
+        <div className="flex flex-col gap-2">
+          <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/40">
+            {letter.author}
+          </span>
+          <span className="font-mono text-[9px] tracking-[0.1em] text-white/20">
+            {letter.source}
+          </span>
+          <span className="font-serif text-sm italic text-red-400/60 mt-1">
             {letter.original}
           </span>
         </div>
-
-        <div className="absolute -top-3 -right-3 w-6 h-6 border border-red-600/30 rotate-45 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
       </div>
     </motion.div>
   );
 }
 
-function SongRow({ song, index, isPlaying, onPlay }: {
+function SongRow({ song, index, isPlaying, onPlay, isMobile }: {
   song: typeof loveSongs[0];
   index: number;
   isPlaying: boolean;
   onPlay: () => void;
+  isMobile: boolean;
 }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, x: -20 }}
-      animate={isInView ? { opacity: 1, x: 0 } : {}}
-      transition={{ duration: 0.6, delay: index * 0.05 }}
-      className={`flex items-center gap-4 py-3 border-b border-white/5 group cursor-pointer transition-colors duration-300 ${
+    <div
+      className={`flex items-center gap-3 sm:gap-4 py-3 sm:py-3 border-b border-white/5 cursor-pointer active:bg-red-950/30 transition-colors duration-200 ${
         isPlaying ? "bg-red-950/20 border-red-600/10" : ""
       }`}
       onClick={onPlay}
       data-testid={`song-row-${index}`}
     >
-      <span className="font-mono text-[10px] text-white/20 w-6 text-right flex-shrink-0">
+      <span className="font-mono text-[10px] text-white/20 w-5 sm:w-6 text-right flex-shrink-0">
         {isPlaying ? (
-          <motion.div
-            animate={{ scale: [1, 1.2, 1] }}
-            transition={{ duration: 1, repeat: Infinity }}
-            className="flex items-center justify-end"
-          >
+          <div className="flex items-center justify-end">
             <div className="w-2 h-2 rounded-full bg-red-500" />
-          </motion.div>
+          </div>
         ) : (
           String(index + 1).padStart(2, "0")
         )}
       </span>
       <div className="flex-shrink-0 w-6 flex items-center justify-center">
         {isPlaying ? (
-          <Pause className="w-3 h-3 text-red-400" />
+          <Pause className="w-3.5 h-3.5 text-red-400" />
         ) : (
-          <Play className="w-3 h-3 text-white/30 group-hover:text-red-400 transition-colors" />
+          <Play className="w-3.5 h-3.5 text-white/40" />
         )}
       </div>
       <div className="flex-1 min-w-0">
-        <span className={`font-serif text-sm sm:text-base transition-colors duration-300 ${
-          isPlaying ? "text-red-400" : "text-white/80 group-hover:text-red-400"
+        <div className={`font-serif text-sm sm:text-base truncate ${
+          isPlaying ? "text-red-400" : "text-white/80"
         }`}>
           {song.title}
-        </span>
+        </div>
+        <div className="font-mono text-[10px] text-white/25 truncate sm:hidden">
+          {song.artist} &middot; {song.country}
+        </div>
       </div>
       <span className="font-mono text-[10px] text-white/30 hidden sm:block flex-shrink-0">
         {song.artist}
@@ -346,10 +344,10 @@ function SongRow({ song, index, isPlaying, onPlay }: {
       <span className="font-mono text-[10px] text-white/15 hidden sm:block flex-shrink-0">
         {song.country}
       </span>
-      <span className="font-mono text-[10px] text-white/15 flex-shrink-0">
+      <span className="font-mono text-[10px] text-white/15 flex-shrink-0 hidden sm:block">
         {song.year}
       </span>
-    </motion.div>
+    </div>
   );
 }
 
@@ -372,23 +370,23 @@ function FloatingText({ text, delay }: { text: string; delay: number }) {
   );
 }
 
-function ArtLoveCard({ item, index }: { item: typeof loveAsArt[0]; index: number }) {
+function ArtLoveCard({ item, index, isMobile }: { item: typeof loveAsArt[0]; index: number; isMobile: boolean }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: isMobile ? "-30px" : "-100px" });
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: isMobile ? 20 : 50 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.9, delay: 0.1 }}
-      className="relative group"
+      transition={{ duration: isMobile ? 0.4 : 0.9, ease: "easeOut" }}
+      className="relative"
       data-testid={`art-love-${index}`}
     >
-      <div className="border border-white/10 p-6 sm:p-8 md:p-10 relative overflow-visible">
+      <div className="border border-white/10 p-5 sm:p-8 md:p-10 relative">
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-red-600/30 to-transparent" />
 
-        <div className="flex flex-wrap items-center gap-3 mb-5">
+        <div className="flex flex-wrap items-center gap-3 mb-4 sm:mb-5">
           <span className="font-mono text-[9px] tracking-[0.3em] uppercase text-red-500/70">
             {item.medium}
           </span>
@@ -396,36 +394,36 @@ function ArtLoveCard({ item, index }: { item: typeof loveAsArt[0]; index: number
           <span className="font-mono text-[9px] tracking-[0.2em] text-white/25">
             {item.year}
           </span>
-          <span className="font-mono text-[7px] tracking-[0.2em] text-red-400/25 ml-auto hidden sm:block">
-            {item.tag}
-          </span>
         </div>
 
-        <h3 className="font-serif text-xl sm:text-2xl md:text-3xl font-light text-white/90 mb-1">
+        <h3 className="font-serif text-lg sm:text-2xl md:text-3xl font-light text-white/90 mb-1">
           {item.artists}
         </h3>
-        <p className="font-mono text-[10px] tracking-[0.2em] text-white/20 mb-5 uppercase">
+        <p className="font-mono text-[10px] tracking-[0.2em] text-white/20 mb-4 sm:mb-5 uppercase">
           {item.work}
         </p>
 
-        <p className="font-serif text-sm sm:text-base leading-relaxed text-white/50 mb-6">
+        <p className="font-serif text-[13px] sm:text-base leading-relaxed text-white/50 mb-4 sm:mb-6">
           {item.story}
         </p>
 
-        <p className="font-serif text-sm sm:text-base italic text-red-400/60 leading-relaxed">
+        <p className="font-serif text-[13px] sm:text-base italic text-red-400/60 leading-relaxed">
           {item.quote}
         </p>
 
-        <div className="absolute -top-3 -right-3 w-6 h-6 border border-red-600/15 rotate-45 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+        {!isMobile && (
+          <p className="font-mono text-[7px] tracking-[0.2em] text-red-400/25 mt-4">
+            {item.tag}
+          </p>
+        )}
       </div>
     </motion.div>
   );
 }
 
-function SubmittedLetterCard({ letter, index }: { letter: SubmittedLetter; index: number }) {
+function SubmittedLetterCard({ letter, index, isMobile }: { letter: SubmittedLetter; index: number; isMobile: boolean }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const isEven = index % 2 === 0;
+  const isInView = useInView(ref, { once: true, margin: isMobile ? "-30px" : "-100px" });
 
   const timeAgo = (date: string | Date) => {
     const now = new Date();
@@ -440,17 +438,16 @@ function SubmittedLetterCard({ letter, index }: { letter: SubmittedLetter; index
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 60, rotate: isEven ? -1 : 1 }}
-      animate={isInView ? { opacity: 1, y: 0, rotate: isEven ? -0.5 : 0.5 } : {}}
-      transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className="relative group"
+      initial={{ opacity: 0, y: isMobile ? 20 : 60 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: isMobile ? 0.4 : 0.9, ease: "easeOut" }}
+      className="relative"
       data-testid={`submitted-letter-${letter.id}`}
     >
-      <div className="border border-red-600/15 bg-red-950/5 p-6 sm:p-8 md:p-10 relative overflow-visible">
+      <div className="border border-red-600/15 bg-red-950/5 p-5 sm:p-8 md:p-10 relative">
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-red-600/30 to-transparent" />
-        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-red-600/15 to-transparent" />
 
-        <div className="flex flex-wrap items-center gap-4 mb-6">
+        <div className="flex flex-wrap items-center gap-3 mb-4 sm:mb-6">
           <PenLine className="w-3 h-3 text-red-500/50" />
           <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-red-500/60">
             Written with love
@@ -461,11 +458,11 @@ function SubmittedLetterCard({ letter, index }: { letter: SubmittedLetter; index
           </span>
         </div>
 
-        <p className="font-serif text-base sm:text-lg md:text-xl leading-relaxed text-white/80 mb-6 italic">
+        <p className="font-serif text-[15px] sm:text-lg md:text-xl leading-relaxed text-white/80 mb-4 sm:mb-6 italic">
           &ldquo;{letter.message}&rdquo;
         </p>
 
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/40">
             From {letter.senderName}
           </span>
@@ -473,29 +470,27 @@ function SubmittedLetterCard({ letter, index }: { letter: SubmittedLetter; index
             To {letter.recipientName}
           </span>
         </div>
-
-        <div className="absolute -top-3 -right-3 w-6 h-6 border border-red-600/20 rotate-45 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
       </div>
     </motion.div>
   );
 }
 
-function LifetimeCard({ item, index }: { item: { era: string; year: string; title: string; story: string; source: string; tag: string }; index: number }) {
+function LifetimeCard({ item, index, isMobile }: { item: { era: string; year: string; title: string; story: string; source: string; tag: string }; index: number; isMobile: boolean }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: isMobile ? "-30px" : "-100px" });
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: isMobile ? 20 : 50 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.9, delay: 0.1 }}
-      className="relative group"
+      transition={{ duration: isMobile ? 0.4 : 0.9, ease: "easeOut" }}
+      className="relative"
       data-testid={`lifetime-${index}`}
     >
-      <div className="border border-white/10 p-6 sm:p-8 md:p-10 relative overflow-visible">
+      <div className="border border-white/10 p-5 sm:p-8 md:p-10 relative">
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-red-600/30 to-transparent" />
 
-        <div className="flex flex-wrap items-center gap-4 mb-6">
+        <div className="flex flex-wrap items-center gap-3 mb-4 sm:mb-6">
           <Sparkles className="w-3 h-3 text-red-500/50" />
           <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-red-500/60">
             {item.era}
@@ -504,24 +499,19 @@ function LifetimeCard({ item, index }: { item: { era: string; year: string; titl
           <span className="font-mono text-[10px] tracking-[0.2em] text-white/25">
             {item.year}
           </span>
-          <span className="font-mono text-[8px] tracking-[0.2em] text-red-400/30 ml-auto">
-            {item.tag}
-          </span>
         </div>
 
-        <h3 className="font-serif text-xl sm:text-2xl md:text-3xl font-light text-white/80 mb-4">
+        <h3 className="font-serif text-lg sm:text-2xl md:text-3xl font-light text-white/80 mb-3 sm:mb-4">
           {item.title}
         </h3>
 
-        <p className="font-serif text-sm sm:text-base leading-relaxed text-white/50 mb-6 italic">
+        <p className="font-serif text-[13px] sm:text-base leading-relaxed text-white/50 mb-4 sm:mb-6 italic">
           {item.story}
         </p>
 
         <span className="font-mono text-[9px] tracking-[0.1em] text-white/20">
           {item.source}
         </span>
-
-        <div className="absolute -top-3 -right-3 w-6 h-6 border border-red-600/20 rotate-45 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
       </div>
     </motion.div>
   );
@@ -693,6 +683,7 @@ export default function Home() {
   const [currentSong, setCurrentSong] = useState<number | null>(null);
   const [isPlayerVisible, setIsPlayerVisible] = useState(false);
   const [entaOmriPlaying, setEntaOmriPlaying] = useState(false);
+  const isMobile = useIsMobile();
 
   const { data: submittedLetters = [] } = useQuery<SubmittedLetter[]>({
     queryKey: ["/api/letters"],
@@ -743,78 +734,86 @@ export default function Home() {
     });
   }, []);
 
-  const floatingWords = [
+  const floatingWords = useMemo(() => [
     "amour", "love", "amore", "liebe", "amor", "a\u015fk",
     "\u062d\u0628", "cinta", "ishq", "eros", "sarang", "pyar",
     "N & M", "mahal", "k\u00e4rlek", "sevgi",
-  ];
+  ], []);
 
   return (
-    <div ref={containerRef} className="relative bg-[#0a0a0a] min-h-screen" data-testid="home-page">
-      {/* Floating ambient words */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        {floatingWords.map((word, i) => (
-          <FloatingText key={word} text={word} delay={i * 1.5} />
-        ))}
-      </div>
+    <div ref={containerRef} className="relative bg-[#0a0a0a] min-h-screen overflow-x-hidden" data-testid="home-page">
+      {!isMobile && (
+        <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+          {floatingWords.map((word, i) => (
+            <FloatingText key={word} text={word} delay={i * 1.5} />
+          ))}
+        </div>
+      )}
 
-      {/* ==================== ENTA OMRI PLAYER (triggered by Yes) ==================== */}
       {entaOmriPlaying && (
-        <div className="fixed -left-[9999px] -top-[9999px] w-0 h-0 overflow-hidden" aria-hidden="true">
+        <div className={isMobile
+          ? "fixed bottom-0 left-0 right-0 z-[60] bg-black"
+          : "fixed -left-[9999px] -top-[9999px] w-0 h-0 overflow-hidden"
+        } aria-hidden={!isMobile}>
           <iframe
-            src="https://www.youtube.com/embed/6YjW05dqec8?autoplay=1&loop=1&rel=0"
+            src="https://www.youtube.com/embed/6YjW05dqec8?autoplay=1&loop=1&rel=0&playsinline=1"
             allow="autoplay; encrypted-media"
+            allowFullScreen
             title="Enta Omri - Umm Kulthum"
-            width="1"
-            height="1"
+            width={isMobile ? "100%" : "1"}
+            height={isMobile ? "60" : "1"}
+            style={isMobile ? { border: 0 } : undefined}
           />
         </div>
       )}
 
-      {/* ==================== YOUTUBE AUDIO PLAYER (hidden, for seamless music) ==================== */}
       {currentSong !== null && !entaOmriPlaying && (
-        <div className="fixed -left-[9999px] -top-[9999px] w-0 h-0 overflow-hidden" aria-hidden="true">
+        <div className={isMobile
+          ? "fixed bottom-14 left-0 right-0 z-[45] bg-black"
+          : "fixed -left-[9999px] -top-[9999px] w-0 h-0 overflow-hidden"
+        } aria-hidden={!isMobile}>
           <iframe
             key={currentSong}
-            src={`https://www.youtube.com/embed/${loveSongs[currentSong].youtubeId}?autoplay=1&loop=0&rel=0`}
+            src={`https://www.youtube.com/embed/${loveSongs[currentSong].youtubeId}?autoplay=1&loop=0&rel=0&playsinline=1`}
             allow="autoplay; encrypted-media"
+            allowFullScreen
             title="Now Playing"
-            width="1"
-            height="1"
+            width={isMobile ? "100%" : "1"}
+            height={isMobile ? "60" : "1"}
+            style={isMobile ? { border: 0 } : undefined}
           />
         </div>
       )}
 
-      {/* ==================== STICKY MUSIC PLAYER BAR ==================== */}
       <AnimatePresence>
         {isPlayerVisible && currentSong !== null && (
           <motion.div
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-t border-white/5"
+            transition={{ duration: 0.3 }}
+            className={`fixed left-0 right-0 z-50 bg-black/95 border-t border-white/5 ${isMobile ? "bottom-[60px]" : "bottom-0"}`}
             data-testid="music-player"
           >
-            <div className="max-w-4xl mx-auto px-4 py-3 flex items-center gap-4">
-              <div className="flex items-center gap-2">
+            <div className="max-w-4xl mx-auto px-3 sm:px-4 py-2 sm:py-3 flex items-center gap-3 sm:gap-4">
+              <div className="flex items-center gap-1 sm:gap-2">
                 <button
                   onClick={handlePrevSong}
-                  className="p-1 text-white/40 hover:text-white/80 transition-colors"
+                  className="p-2 text-white/40 active:text-white/80"
                   data-testid="button-prev-song"
                 >
                   <SkipBack className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => handlePlaySong(currentSong)}
-                  className="p-2 text-red-400 hover:text-red-300 transition-colors"
+                  className="p-2 text-red-400 active:text-red-300"
                   data-testid="button-pause-song"
                 >
-                  <Pause className="w-4 h-4" />
+                  <Pause className="w-5 h-5" />
                 </button>
                 <button
                   onClick={handleNextSong}
-                  className="p-1 text-white/40 hover:text-white/80 transition-colors"
+                  className="p-2 text-white/40 active:text-white/80"
                   data-testid="button-next-song"
                 >
                   <SkipForward className="w-4 h-4" />
@@ -826,34 +825,36 @@ export default function Home() {
                   {loveSongs[currentSong].title}
                 </div>
                 <div className="font-mono text-[9px] text-white/30 truncate">
-                  {loveSongs[currentSong].artist} &middot; {loveSongs[currentSong].country}, {loveSongs[currentSong].year}
+                  {loveSongs[currentSong].artist} &middot; {loveSongs[currentSong].country}
                 </div>
               </div>
 
-              <div className="flex items-center gap-1">
-                {[...Array(5)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    animate={{ height: [3, 6 + Math.random() * 10, 3] }}
-                    transition={{
-                      duration: 0.6 + Math.random() * 0.4,
-                      repeat: Infinity,
-                      delay: i * 0.1,
-                    }}
-                    className="w-[2px] bg-red-500/50 rounded-full"
-                    style={{ minHeight: 3 }}
-                  />
-                ))}
-              </div>
+              {!isMobile && (
+                <div className="flex items-center gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <motion.div
+                      key={i}
+                      animate={{ height: [3, 6 + Math.random() * 10, 3] }}
+                      transition={{
+                        duration: 0.6 + Math.random() * 0.4,
+                        repeat: Infinity,
+                        delay: i * 0.1,
+                      }}
+                      className="w-[2px] bg-red-500/50 rounded-full"
+                      style={{ minHeight: 3 }}
+                    />
+                  ))}
+                </div>
+              )}
 
               <a
                 href={`https://www.youtube.com/watch?v=${loveSongs[currentSong].youtubeId}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-1 text-white/20 hover:text-white/50 transition-colors"
+                className="p-2 text-white/20 active:text-white/50"
                 data-testid="link-youtube"
               >
-                <ExternalLink className="w-3 h-3" />
+                <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
           </motion.div>
@@ -862,23 +863,27 @@ export default function Home() {
 
       {/* ==================== HERO SECTION ==================== */}
       <motion.section
-        style={{ opacity: heroOpacity, scale: heroScale }}
+        style={isMobile ? undefined : { opacity: heroOpacity, scale: heroScale }}
         className="relative min-h-screen flex flex-col items-center justify-center px-4 overflow-hidden"
         data-testid="section-hero"
       >
         <div className="absolute inset-0">
           <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-red-900/10 rounded-full blur-[150px]" />
-          <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-red-800/8 rounded-full blur-[120px]" />
-          <motion.div
-            animate={{ x: [0, 30, 0], y: [0, -10, 0], opacity: [0.03, 0.06, 0.03] }}
-            transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-[15%] right-[20%] w-48 h-20 bg-white/[0.03] rounded-full blur-[60px]"
-          />
-          <motion.div
-            animate={{ x: [0, -20, 0], y: [0, 8, 0], opacity: [0.02, 0.05, 0.02] }}
-            transition={{ duration: 25, repeat: Infinity, ease: "easeInOut", delay: 5 }}
-            className="absolute top-[30%] left-[15%] w-36 h-16 bg-white/[0.02] rounded-full blur-[50px]"
-          />
+          {!isMobile && (
+            <>
+              <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-red-800/8 rounded-full blur-[120px]" />
+              <motion.div
+                animate={{ x: [0, 30, 0], y: [0, -10, 0], opacity: [0.03, 0.06, 0.03] }}
+                transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute top-[15%] right-[20%] w-48 h-20 bg-white/[0.03] rounded-full blur-[60px]"
+              />
+              <motion.div
+                animate={{ x: [0, -20, 0], y: [0, 8, 0], opacity: [0.02, 0.05, 0.02] }}
+                transition={{ duration: 25, repeat: Infinity, ease: "easeInOut", delay: 5 }}
+                className="absolute top-[30%] left-[15%] w-36 h-16 bg-white/[0.02] rounded-full blur-[50px]"
+              />
+            </>
+          )}
         </div>
 
         <motion.div
@@ -1002,30 +1007,28 @@ export default function Home() {
       </section>
 
       {/* ==================== LOVE LETTERS SECTION ==================== */}
-      <section ref={lettersSectionRef} className="relative py-20 sm:py-32 px-4" data-testid="section-letters">
+      <section ref={lettersSectionRef} className="relative py-12 sm:py-32 px-4" data-testid="section-letters">
         <div className="max-w-5xl mx-auto">
-          <div className="mb-16 sm:mb-24">
-            <div className="flex flex-wrap items-center gap-4 mb-6">
+          <div className="mb-10 sm:mb-24">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
               <Globe className="w-4 h-4 text-red-500/60" />
               <span className="font-mono text-[10px] tracking-[0.4em] uppercase text-red-500/60">
                 Love Letters from the World
               </span>
             </div>
-            <div className="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-8">
-              <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white leading-[0.95]">
-                Dispatches<br />
-                <span className="italic text-red-400/80">from the Heart</span>
-              </h2>
-              <p className="font-mono text-[10px] tracking-wide text-white/25 max-w-xs leading-relaxed pb-2">
-                Real love letters and poems from history\u2019s greatest romantics. From Rumi to Beethoven, Darwish to Hikmet. Each one proof that love speaks one universal language.
-              </p>
-            </div>
-            <div className="mt-8 h-px w-full bg-gradient-to-r from-white/10 via-red-600/20 to-transparent" />
+            <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white leading-[0.95] mb-3 sm:mb-0">
+              Dispatches<br />
+              <span className="italic text-red-400/80">from the Heart</span>
+            </h2>
+            <p className="font-mono text-[10px] tracking-wide text-white/25 max-w-xs leading-relaxed mt-3 sm:mt-4">
+              Real love letters and poems from history&rsquo;s greatest romantics. From Rumi to Beethoven, Darwish to Hikmet.
+            </p>
+            <div className="mt-6 sm:mt-8 h-px w-full bg-gradient-to-r from-white/10 via-red-600/20 to-transparent" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
             {loveLetters.map((letter, i) => (
-              <LetterCard key={i} letter={letter} index={i} />
+              <LetterCard key={i} letter={letter} index={i} isMobile={isMobile} />
             ))}
           </div>
 
@@ -1039,9 +1042,9 @@ export default function Home() {
                 <div className="h-px flex-1 bg-gradient-to-l from-transparent via-red-600/20 to-transparent" />
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8" data-testid="submitted-letters-grid">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8" data-testid="submitted-letters-grid">
                 {submittedLetters.map((letter, i) => (
-                  <SubmittedLetterCard key={letter.id} letter={letter} index={i} />
+                  <SubmittedLetterCard key={letter.id} letter={letter} index={i} isMobile={isMobile} />
                 ))}
               </div>
             </>
@@ -1085,55 +1088,53 @@ export default function Home() {
       </section>
 
       {/* ==================== RADIO / MUSIC SECTION ==================== */}
-      <section className="relative py-20 sm:py-32 px-4" data-testid="section-radio">
+      <section className="relative py-12 sm:py-32 px-4" data-testid="section-radio">
         <div className="max-w-4xl mx-auto">
-          <div className="mb-16 sm:mb-20">
-            <div className="flex flex-wrap items-center gap-4 mb-6">
+          <div className="mb-10 sm:mb-20">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
               <Radio className="w-4 h-4 text-red-500/60" />
               <span className="font-mono text-[10px] tracking-[0.4em] uppercase text-red-500/60">
                 The Love Frequency
               </span>
             </div>
-            <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white leading-[0.95] mb-6">
+            <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white leading-[0.95] mb-4 sm:mb-6">
               Radio<br />
               <span className="italic text-red-400/80">Valentine</span>
             </h2>
-            <p className="font-mono text-[10px] text-white/25 tracking-wide max-w-md mb-6">
-              Click any song to play. Love songs from France, Turkey, Egypt, the Americas, and beyond &mdash; because love speaks every language.
+            <p className="font-mono text-[10px] text-white/25 tracking-wide max-w-md mb-4 sm:mb-6">
+              Tap any song to play. Love songs from France, Turkey, Egypt, the Americas, and beyond.
             </p>
-            <div className="h-px w-full bg-gradient-to-r from-white/10 via-red-600/20 to-transparent mb-8" />
+            <div className="h-px w-full bg-gradient-to-r from-white/10 via-red-600/20 to-transparent mb-6 sm:mb-8" />
 
             <div className="flex items-center gap-3 mb-4">
-              <div className="relative flex items-center gap-1">
-                {[...Array(12)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    animate={{ height: currentSong !== null ? [4, 8 + Math.random() * 20, 4] : [4, 4, 4] }}
-                    transition={{
-                      duration: 0.8 + Math.random() * 0.6,
-                      repeat: Infinity,
-                      delay: i * 0.1,
-                      ease: "easeInOut",
-                    }}
-                    className="w-[2px] bg-red-500/60 rounded-full"
-                    style={{ minHeight: 4 }}
-                  />
-                ))}
-              </div>
-              <span className="font-mono text-[10px] text-red-500/40 tracking-wider">
-                {currentSong !== null ? "NOW PLAYING" : "SELECT A SONG"}
-              </span>
-              {currentSong !== null && (
-                <motion.div
-                  animate={{ opacity: [1, 0.3, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
-                  className="w-1.5 h-1.5 rounded-full bg-red-500"
-                />
+              {!isMobile && (
+                <div className="relative flex items-center gap-1">
+                  {[...Array(12)].map((_, i) => (
+                    <motion.div
+                      key={i}
+                      animate={{ height: currentSong !== null ? [4, 8 + Math.random() * 20, 4] : [4, 4, 4] }}
+                      transition={{
+                        duration: 0.8 + Math.random() * 0.6,
+                        repeat: Infinity,
+                        delay: i * 0.1,
+                        ease: "easeInOut",
+                      }}
+                      className="w-[2px] bg-red-500/60 rounded-full"
+                      style={{ minHeight: 4 }}
+                    />
+                  ))}
+                </div>
               )}
+              {isMobile && currentSong !== null && (
+                <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+              )}
+              <span className="font-mono text-[10px] text-red-500/40 tracking-wider">
+                {currentSong !== null ? "NOW PLAYING" : "TAP A SONG TO PLAY"}
+              </span>
             </div>
           </div>
 
-          <div className="mb-12">
+          <div className="mb-8 sm:mb-12">
             {loveSongs.map((song, i) => (
               <SongRow
                 key={i}
@@ -1141,6 +1142,7 @@ export default function Home() {
                 index={i}
                 isPlaying={currentSong === i}
                 onPlay={() => handlePlaySong(i)}
+                isMobile={isMobile}
               />
             ))}
           </div>
@@ -1173,34 +1175,32 @@ export default function Home() {
       </section>
 
       {/* ==================== LOVE AS ART SECTION ==================== */}
-      <section className="relative py-24 sm:py-32 px-4" data-testid="section-love-art">
+      <section className="relative py-12 sm:py-32 px-4" data-testid="section-love-art">
         <div className="absolute inset-0">
           <div className="absolute top-1/4 right-1/3 w-[350px] h-[350px] bg-red-900/4 rounded-full blur-[180px]" />
         </div>
 
         <div className="relative max-w-5xl mx-auto">
-          <div className="mb-16 sm:mb-24">
-            <div className="flex flex-wrap items-center gap-4 mb-6">
+          <div className="mb-10 sm:mb-24">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
               <Feather className="w-4 h-4 text-red-500/60" />
               <span className="font-mono text-[10px] tracking-[0.4em] uppercase text-red-500/60">
                 When Love Becomes the Work
               </span>
             </div>
-            <div className="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-8">
-              <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white leading-[0.95]">
-                Love as<br />
-                <span className="italic text-red-400/80">Art</span>
-              </h2>
-              <p className="font-mono text-[10px] tracking-wide text-white/25 max-w-xs leading-relaxed pb-2">
-                The artists who refused to separate love from their work. Who made heartbreak into installations, devotion into performance, and private letters into public truth.
-              </p>
-            </div>
-            <div className="mt-8 h-px w-full bg-gradient-to-r from-white/10 via-red-600/20 to-transparent" />
+            <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white leading-[0.95] mb-3">
+              Love as<br />
+              <span className="italic text-red-400/80">Art</span>
+            </h2>
+            <p className="font-mono text-[10px] tracking-wide text-white/25 max-w-xs leading-relaxed mt-3 sm:mt-4">
+              Artists who refused to separate love from their work. Heartbreak into installations, devotion into performance.
+            </p>
+            <div className="mt-6 sm:mt-8 h-px w-full bg-gradient-to-r from-white/10 via-red-600/20 to-transparent" />
           </div>
 
-          <div className="space-y-10 sm:space-y-14">
+          <div className="space-y-6 sm:space-y-14">
             {loveAsArt.map((item, i) => (
-              <ArtLoveCard key={i} item={item} index={i} />
+              <ArtLoveCard key={i} item={item} index={i} isMobile={isMobile} />
             ))}
           </div>
 
@@ -1219,33 +1219,31 @@ export default function Home() {
       </section>
 
       {/* ==================== LOVE IN EVERY LIFETIME SECTION ==================== */}
-      <section className="relative py-24 sm:py-32 px-4" data-testid="section-lifetimes">
+      <section className="relative py-12 sm:py-32 px-4" data-testid="section-lifetimes">
         <div className="absolute inset-0">
           <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] bg-red-900/5 rounded-full blur-[200px]" />
           <div className="absolute bottom-1/3 right-1/4 w-[300px] h-[300px] bg-red-800/4 rounded-full blur-[150px]" />
         </div>
 
         <div className="relative max-w-5xl mx-auto">
-          <div className="mb-16 sm:mb-24">
-            <div className="flex flex-wrap items-center gap-4 mb-6">
+          <div className="mb-10 sm:mb-24">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
               <InfinityIcon className="w-4 h-4 text-red-500/60" />
               <span className="font-mono text-[10px] tracking-[0.4em] uppercase text-red-500/60">
                 Across Every Lifetime
               </span>
             </div>
-            <div className="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-8">
-              <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white leading-[0.95]">
-                Love in Every<br />
-                <span className="italic text-red-400/80">Lifetime</span>
-              </h2>
-              <p className="font-mono text-[10px] tracking-wide text-white/25 max-w-xs leading-relaxed pb-2">
-                Some souls find each other again and again &mdash; across centuries, cultures, and the boundaries of death itself. These are the lovers who proved that love never truly ends.
-              </p>
-            </div>
-            <div className="mt-8 h-px w-full bg-gradient-to-r from-white/10 via-red-600/20 to-transparent" />
+            <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white leading-[0.95] mb-3">
+              Love in Every<br />
+              <span className="italic text-red-400/80">Lifetime</span>
+            </h2>
+            <p className="font-mono text-[10px] tracking-wide text-white/25 max-w-xs leading-relaxed mt-3 sm:mt-4">
+              Some souls find each other again and again &mdash; across centuries, cultures, and the boundaries of death itself.
+            </p>
+            <div className="mt-6 sm:mt-8 h-px w-full bg-gradient-to-r from-white/10 via-red-600/20 to-transparent" />
           </div>
 
-          <div className="space-y-12 sm:space-y-16">
+          <div className="space-y-6 sm:space-y-16">
             {[
               {
                 era: "Ancient Greece",
@@ -1304,7 +1302,7 @@ export default function Home() {
                 tag: "Lovers who kept finding each other",
               },
             ].map((item, i) => (
-              <LifetimeCard key={i} item={item} index={i} />
+              <LifetimeCard key={i} item={item} index={i} isMobile={isMobile} />
             ))}
           </div>
 
@@ -1329,7 +1327,7 @@ export default function Home() {
       </section>
 
       {/* ==================== EVERY DAY IS LOVE SECTION ==================== */}
-      <section className="relative py-24 sm:py-40 px-4" data-testid="section-everyday">
+      <section className="relative py-12 sm:py-40 px-4" data-testid="section-everyday">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
             {[
@@ -1374,7 +1372,7 @@ export default function Home() {
       </section>
 
       {/* ==================== M & N PERSONAL SECTION ==================== */}
-      <section className="relative py-24 sm:py-32 px-4" data-testid="section-mn">
+      <section className="relative py-12 sm:py-32 px-4" data-testid="section-mn">
         <div className="absolute inset-0">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-red-900/5 rounded-full blur-[200px]" />
         </div>
@@ -1441,7 +1439,7 @@ export default function Home() {
       {/* ==================== FINAL QUESTION SECTION ==================== */}
       <section
         ref={finalRef}
-        className="relative min-h-screen flex flex-col items-center justify-center px-4 py-32"
+        className={`relative min-h-screen flex flex-col items-center justify-center px-4 ${isMobile ? "py-16" : "py-32"}`}
         data-testid="section-final"
       >
         <div className="absolute inset-0">
@@ -1572,7 +1570,9 @@ export default function Home() {
       </section>
 
       {/* ==================== FOOTER ==================== */}
-      <footer className={`relative py-16 px-4 border-t border-white/5 ${isPlayerVisible ? "pb-28" : ""}`} data-testid="footer">
+      <footer className={`relative py-12 sm:py-16 px-4 border-t border-white/5 ${
+        isPlayerVisible && isMobile ? "pb-40" : isPlayerVisible ? "pb-28" : entaOmriPlaying && isMobile ? "pb-24" : ""
+      }`} data-testid="footer">
         <div className="max-w-4xl mx-auto text-center">
           <div className="font-serif text-2xl sm:text-3xl italic text-white/20 mb-4">
             Forever & Always
