@@ -2,7 +2,7 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { desc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import pg from "pg";
-import { loveLetters, insertLoveLetterSchema } from "../shared/schema";
+import { loveLetters, insertLoveLetterSchema } from "../shared/schema.js";
 
 let pool: pg.Pool | undefined;
 function getDb() {
